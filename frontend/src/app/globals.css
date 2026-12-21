@@ -1,0 +1,420 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+/* ============================================================
+   OPTZ-SPARK DESIGN SYSTEM TOKENS (DARK OBSIDIAN + PURE WHITE)
+   ============================================================ */
+:root,
+[data-color-mode='dark'] {
+  --bg: #0a0a0a;
+  --sidebar-bg: #0d0d0d;
+  --surface: #101010;
+  --surface-2: #151515;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --hairline: rgba(255, 255, 255, 0.055);
+  --track: rgba(255, 255, 255, 0.11);
+  --ink: #ececec;
+  --body: rgba(214, 214, 214, 0.82);
+  --muted: #8e8e8e;
+  --subtle: #5a5a5a;
+  --accent: #b6dcb8;
+  --accent-soft: rgba(182, 220, 184, 0.1);
+  --accent-border: rgba(182, 220, 184, 0.34);
+  --warn: #e2b89b;
+  --warn-soft: rgba(226, 184, 155, 0.1);
+  --warn-border: rgba(226, 184, 155, 0.34);
+  --cta-bg: #ececec;
+  --cta-fg: #0a0a0a;
+  --cta-hover: #d6d6d6;
+  --icon-bg: #161616;
+  --icon-stroke: rgba(255, 255, 255, 0.16);
+  --icon-tile: #ececec;
+  --bezzy: cubic-bezier(0.5, 0, 0, 1);
+  --bezzy-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --overlay: rgba(0, 0, 0, 0.64);
+}
+
+[data-color-mode='light'] {
+  --bg: #f8f3eb;
+  --sidebar-bg: #efe8dc;
+  --surface: #fcf8f1;
+  --surface-2: #ede5d8;
+  --border: rgba(35, 32, 28, 0.11);
+  --border-strong: rgba(35, 32, 28, 0.22);
+  --hairline: rgba(35, 32, 28, 0.07);
+  --track: rgba(35, 32, 28, 0.11);
+  --ink: #1e1b18;
+  --body: rgba(35, 32, 28, 0.8);
+  --muted: #6b6359;
+  --subtle: #968d82;
+  --accent: #256f3e;
+  --accent-soft: rgba(37, 111, 62, 0.09);
+  --accent-border: rgba(37, 111, 62, 0.34);
+  --warn: #b4532a;
+  --warn-soft: rgba(180, 83, 42, 0.09);
+  --warn-border: rgba(180, 83, 42, 0.34);
+  --cta-bg: #1e1b18;
+  --cta-fg: #f8f3eb;
+  --cta-hover: #35302a;
+  --icon-bg: #1e1b18;
+  --icon-stroke: rgba(30, 27, 24, 0.18);
+  --icon-tile: #f8f3eb;
+  --overlay: rgba(30, 27, 24, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter), 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition:
+    background-color 0.35s var(--bezzy),
+    color 0.35s var(--bezzy);
+}
+
+@layer components {
+  .mono {
+  font-family:
+    var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular,
+    Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.optz-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(14px, 1.8vw, 28px);
+}
+
+.optz-page {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding-inline: clamp(14px, 1.8vw, 28px);
+}
+
+/* Eyebrow and Section Typography */
+.optz-eyebrow {
+  font-family:
+    var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optz-eyebrow-sq {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 1px;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.optz-eyebrow-sq.warn {
+  background: var(--warn);
+}
+
+.optz-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.optz-subtitle {
+  font-size: 14.5px;
+  color: var(--body);
+  line-height: 1.55;
+}
+
+/* Primary Monochrome CTA */
+.optz-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 6px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-family:
+    var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.25s var(--bezzy),
+    opacity 0.2s ease;
+}
+
+.optz-cta:hover:not(:disabled) {
+  background: var(--cta-hover);
+}
+
+.optz-cta:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.optz-cta-sq {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 1.5px;
+  background: var(--cta-fg);
+  flex-shrink: 0;
+}
+
+/* Secondary Hairline Button */
+.optz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family:
+    var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--bezzy),
+    background-color 0.2s var(--bezzy);
+}
+
+.optz-btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.optz-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Surfaces & Hairline Cards */
+.optz-surface {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.optz-surface-elevated {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+/* KPI Strip */
+.optz-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.optz-kpi-cell {
+  padding: 20px 22px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.optz-kpi-cell:last-child {
+  border-right: none;
+}
+
+/* Badges & Tech Tags */
+.optz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 8.5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-family:
+    var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+}
+
+.optz-tag.accent {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.optz-tag.warn {
+  border-color: var(--warn-border);
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+/* Diff Viewer Lines */
+.diff-del {
+  color: var(--warn);
+  opacity: 0.88;
+}
+
+.diff-add {
+  color: var(--accent);
+}
+
+/* Inputs */
+.optz-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s var(--bezzy);
+}
+
+.optz-input:focus {
+  border-color: var(--accent-border);
+}
+
+  .optz-input::placeholder {
+    color: var(--subtle);
+  }
+}
+
+/* React Flow Theme Alignment */
+.react-flow__background {
+  background-color: var(--bg);
+}
+
+.react-flow__controls {
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  fill: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface-2) !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+@media (max-width: 1480px) {
+  body {
+    font-size: 13.5px;
+  }
+
+  .optz-title {
+    font-size: clamp(21px, 1.95vw, 28px);
+  }
+
+  .optz-subtitle {
+    font-size: 13.5px;
+  }
+
+  .optz-cta,
+  .optz-btn-ghost {
+    height: 31px;
+    padding: 0 11px;
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .optz-kpi-cell {
+    padding: 13px 15px;
+    gap: 4px;
+  }
+
+  .optz-tag {
+    padding: 2.5px 7px;
+    font-size: 10px;
+  }
+
+  .optz-input {
+    height: 34px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .optz-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .optz-kpi-cell {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .optz-kpi-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .optz-kpi-cell:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .optz-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .optz-kpi-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .optz-kpi-cell:last-child {
+    border-bottom: none;
+  }
+}

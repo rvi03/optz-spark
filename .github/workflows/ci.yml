@@ -1,0 +1,43 @@
+name: Optz-Spark CI Quality & Eval Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-typecheck-test-eval:
+    runs-on: ubuntu-latest
+    env:
+      LLM_MODE: mock
+      OPENAI_API_KEY: sk-mock-disabled
+      TRACING_ENABLED: "false"
+      MAX_COST_PER_RUN_USD: "0.05"
+      MAX_EVAL_COST_USD: "0.25"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.6.x"
+
+      - name: Sync Python 3.12 environment
+        run: uv sync --python 3.12 --extra dev --extra evals
+
+      - name: Lint with ruff
+        run: |
+          uv run ruff check backend/src evals spark-jobs tests
+          uv run ruff format --check backend/src evals spark-jobs tests
+
+      - name: Static typecheck with mypy --strict
+        run: uv run mypy backend/src/optz_spark
+
+      - name: Run zero-cost unit and contract test suite
+        run: uv run pytest -m "not integration"
+
+      - name: Run zero-cost 8-layer Golden Spark 3.5 eval gate
+        run: uv run python evals/run_evals.py --mode ci

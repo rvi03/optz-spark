@@ -1,0 +1,29 @@
+model_list:
+  - model_name: gpt-4.1-nano
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: gpt-4.1-mini
+    litellm_params:
+      model: openai/gpt-4.1-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: valkey
+    port: 6379
+    password: os.environ/VALKEY_PASSWORD
+    ttl: 86400
+  drop_params: true
+  request_timeout: 30
+  num_retries: 1
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  max_parallel_requests: 10

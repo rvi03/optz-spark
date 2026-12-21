@@ -1,0 +1,150 @@
+[project]
+name = "optz-spark"
+version = "0.1.0"
+description = "Open-source agentic Apache Spark 3.5 optimization platform."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.14.0",
+    "boto3>=1.35.0",
+    "celery>=5.4.0",
+    "duckdb>=1.1.3",
+    "fastapi>=0.115.0",
+    "fastembed>=0.5.1",
+    "fastmcp>=2.0.0",
+    "graphiti-core>=0.5.0",
+    "httpx>=0.28.0",
+    "langgraph>=0.2.60",
+    "langgraph-checkpoint-postgres>=2.0.10",
+    "linkml>=1.8.0",
+    "linkml-runtime>=1.8.0",
+    "lz4>=4.3.3",
+    "markdown-it-py>=3.0.0",
+    "neo4j>=5.26.0",
+    "openinference-semantic-conventions>=0.1.12",
+    "opentelemetry-api>=1.28.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.28.0",
+    "opentelemetry-sdk>=1.28.0",
+    "presidio-analyzer>=2.2.355",
+    "presidio-anonymizer>=2.2.355",
+    "psycopg[binary,pool]>=3.2.3",
+    "pyarrow>=18.1.0",
+    "pydantic>=2.10.0",
+    "pydantic-evals>=2.82.0",
+    "pydantic-settings>=2.6.0",
+    "pyjwt[crypto]>=2.10.0",
+    "pyshacl>=0.29.0",
+    "python-snappy>=0.7.3",
+    "pyyaml>=6.0.2",
+    "qdrant-client>=1.12.1",
+    "rapidfuzz>=3.10.1",
+    "rdflib>=7.1.1",
+    "redis>=5.2.0",
+    "s3fs>=2024.10.0",
+    "sqlalchemy>=2.0.36",
+    "sse-starlette>=2.2.1",
+    "structlog>=24.4.0",
+    "uvicorn[standard]>=0.32.0",
+    "zstandard>=0.23.0",
+]
+
+[project.optional-dependencies]
+evals = [
+    "datasets>=2.20.0",
+    "deepeval>=3.0.0",
+    "ragas>=0.4.4",
+]
+dev = [
+    "mypy>=1.13.0",
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "types-PyYAML>=6.0.12.20240917",
+    "types-redis>=4.6.0.20241004",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/optz_spark"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+src = ["backend/src", "evals", "spark-jobs", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "C4",
+    "D",
+    "E",
+    "F",
+    "I",
+    "N",
+    "RUF",
+    "SIM",
+    "UP",
+    "W",
+]
+ignore = [
+    "D104",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D100", "D101", "D102", "D103"]
+"spark-jobs/**/*.py" = ["D100"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+mypy_path = "backend/src"
+packages = ["optz_spark"]
+
+[[tool.mypy.overrides]]
+module = [
+    "boto3.*",
+    "botocore.*",
+    "celery.*",
+    "deepeval.*",
+    "fastembed.*",
+    "fastmcp.*",
+    "graphiti_core.*",
+    "langgraph.*",
+    "linkml.*",
+    "lz4.*",
+    "markdown_it.*",
+    "opentelemetry.*",
+    "presidio_analyzer.*",
+    "presidio_anonymizer.*",
+    "psycopg.*",
+    "psycopg_pool.*",
+    "pyarrow.*",
+    "pyshacl.*",
+    "qdrant_client.*",
+    "ragas.*",
+    "rdflib.*",
+    "s3fs.*",
+    "snappy.*",
+    "sse_starlette.*",
+    "zstandard.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra -q"
+markers = [
+    "integration: tests requiring live Docker Compose services",
+]

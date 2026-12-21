@@ -1,0 +1,1835 @@
+doc_sections:
+  - id: doc:cfg_app_props
+    name: Configuration - Application Properties
+    description: Application-level Spark properties including driver result size and serializer.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#application-properties"
+    section_breadcrumb: "Configuration > Application Properties"
+    source_branch: branch-3.5
+  - id: doc:cfg_memory
+    name: Configuration - Memory Management
+    description: Unified execution/storage memory fractions and off-heap configuration.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#memory-management"
+    section_breadcrumb: "Configuration > Memory Management"
+    source_branch: branch-3.5
+  - id: doc:cfg_shuffle
+    name: Configuration - Shuffle Behavior
+    description: Shuffle buffers, bypass merge threshold, spill compression, and retries.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#shuffle-behavior"
+    section_breadcrumb: "Configuration > Shuffle Behavior"
+    source_branch: branch-3.5
+  - id: doc:cfg_compression
+    name: Configuration - Compression and Serialization
+    description: Compression codecs, Java/Kryo serializers, and Kryo buffer limits.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#compression-and-serialization"
+    section_breadcrumb: "Configuration > Compression and Serialization"
+    source_branch: branch-3.5
+  - id: doc:cfg_networking
+    name: Configuration - Networking
+    description: Network timeout and executor heartbeat interval settings.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#networking"
+    section_breadcrumb: "Configuration > Networking"
+    source_branch: branch-3.5
+  - id: doc:cfg_dra
+    name: Configuration - Dynamic Allocation
+    description: Dynamic resource allocation, external shuffle service, and shuffle tracking.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#dynamic-allocation"
+    section_breadcrumb: "Configuration > Dynamic Allocation"
+    source_branch: branch-3.5
+  - id: doc:cfg_spark_ui
+    name: Configuration - Spark UI and Event Logging
+    description: Event log compression, codecs, and rolling file size configuration.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#spark-ui"
+    section_breadcrumb: "Configuration > Spark UI"
+    source_branch: branch-3.5
+  - id: doc:cfg_exec_behavior
+    name: Configuration - Execution Behavior
+    description: Executor memoryOverhead, overhead factor, and PySpark memory limits.
+    spark_version: 3.5.x
+    doc_file: docs/configuration.md
+    section_anchor: "#execution-behavior"
+    section_breadcrumb: "Configuration > Execution Behavior"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_cache
+    name: SQL Performance Tuning - Caching Data In Memory
+    description: DataFrame columnar caching and storage behavior.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#caching-data-in-memory"
+    section_breadcrumb: "SQL Performance Tuning > Caching Data In Memory"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_other
+    name: SQL Performance Tuning - Other Configuration Options
+    description: File partition sizing, broadcast threshold, shuffle partitions, CBO, and cross joins.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#other-configuration-options"
+    section_breadcrumb: "SQL Performance Tuning > Other Configuration Options"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_coalesce
+    name: SQL Performance Tuning - Coalescing Post Shuffle Partitions
+    description: AQE post-shuffle partition coalescing, advisory size, and parallelismFirst.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#coalescing-post-shuffle-partitions"
+    section_breadcrumb: "SQL Performance Tuning > Adaptive Query Execution > Coalescing Post Shuffle Partitions"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_rebalance_skew
+    name: SQL Performance Tuning - Splitting Skewed Shuffle Partitions
+    description: AQE skew splitting for rebalance partitions.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#splitting-skewed-shuffle-partitions"
+    section_breadcrumb: "SQL Performance Tuning > Adaptive Query Execution > Splitting skewed shuffle partitions"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_smj_to_bhj
+    name: SQL Performance Tuning - Converting Sort-Merge Join to Broadcast Join
+    description: Runtime AQE conversion of sort-merge join into broadcast hash join.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#converting-sort-merge-join-to-broadcast-join"
+    section_breadcrumb: "SQL Performance Tuning > Adaptive Query Execution > Converting sort-merge join to broadcast join"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_smj_to_shj
+    name: SQL Performance Tuning - Converting Sort-Merge Join to Shuffled Hash Join
+    description: Runtime AQE conversion of sort-merge join into shuffled hash join.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#converting-sort-merge-join-to-shuffled-hash-join"
+    section_breadcrumb: "SQL Performance Tuning > Adaptive Query Execution > Converting sort-merge join to shuffled hash join"
+    source_branch: branch-3.5
+  - id: doc:sql_perf_skew_join
+    name: SQL Performance Tuning - Optimizing Skew Join
+    description: AQE skew join factor, threshold, and forceOptimizeSkewedJoin.
+    spark_version: 3.5.x
+    doc_file: docs/sql-performance-tuning.md
+    section_anchor: "#optimizing-skew-join"
+    section_breadcrumb: "SQL Performance Tuning > Adaptive Query Execution > Optimizing Skew Join"
+    source_branch: branch-3.5
+  - id: doc:parquet_merge
+    name: Parquet Data Source - Schema Merging
+    description: Parquet schema merging overhead and configuration.
+    spark_version: 3.5.x
+    doc_file: docs/sql-data-sources-parquet.md
+    section_anchor: "#schema-merging"
+    section_breadcrumb: "Parquet Files > Schema Merging"
+    source_branch: branch-3.5
+  - id: doc:parquet_config
+    name: Parquet Data Source - Configuration
+    description: Filter pushdown, vectorized reader, and columnar reader batch size.
+    spark_version: 3.5.x
+    doc_file: docs/sql-data-sources-parquet.md
+    section_anchor: "#configuration"
+    section_breadcrumb: "Parquet Files > Configuration"
+    source_branch: branch-3.5
+  - id: doc:arrow_pandas
+    name: PySpark Arrow - Enabling for Conversion to/from Pandas
+    description: Arrow PySpark conversion, fallback behavior, and maxRecordsPerBatch.
+    spark_version: 3.5.x
+    doc_file: docs/sql-pyspark-pandas-with-arrow.md
+    section_anchor: "#enabling-for-conversion-tofrom-pandas"
+    section_breadcrumb: "PySpark Usage Guide for Pandas with Apache Arrow > Enabling for Conversion to/from Pandas"
+    source_branch: branch-3.5
+  - id: doc:arrow_python_udfs
+    name: PySpark Arrow - Arrow Python UDFs
+    description: Spark 3.5 Arrow-optimized Python UDF execution.
+    spark_version: 3.5.x
+    doc_file: docs/sql-pyspark-pandas-with-arrow.md
+    section_anchor: "#arrow-python-udfs"
+    section_breadcrumb: "PySpark Usage Guide for Pandas with Apache Arrow > Arrow Python UDFs"
+    source_branch: branch-3.5
+  - id: doc:tuning_serialization
+    name: Tuning Spark - Data Serialization
+    description: Kryo serialization and class registration tuning.
+    spark_version: 3.5.x
+    doc_file: docs/tuning.md
+    section_anchor: "#data-serialization"
+    section_breadcrumb: "Tuning Spark > Data Serialization"
+    source_branch: branch-3.5
+  - id: doc:tuning_memory
+    name: Tuning Spark - Memory Management Overview
+    description: Unified execution and storage memory architecture and 300 MiB reserved memory.
+    spark_version: 3.5.x
+    doc_file: docs/tuning.md
+    section_anchor: "#memory-management-overview"
+    section_breadcrumb: "Tuning Spark > Memory Management Overview"
+    source_branch: branch-3.5
+  - id: doc:tuning_gc
+    name: Tuning Spark - Garbage Collection Tuning
+    description: Measuring GC impact and tuning G1GC on executors.
+    spark_version: 3.5.x
+    doc_file: docs/tuning.md
+    section_anchor: "#garbage-collection-tuning"
+    section_breadcrumb: "Tuning Spark > Garbage Collection Tuning"
+    source_branch: branch-3.5
+  - id: doc:monitoring_event_log
+    name: Monitoring - Viewing After the Fact
+    description: Event logging, rolling logs, and History Server analysis.
+    spark_version: 3.5.x
+    doc_file: docs/monitoring.md
+    section_anchor: "#viewing-after-the-fact"
+    section_breadcrumb: "Monitoring and Instrumentation > Viewing After the Fact"
+    source_branch: branch-3.5
+  - id: doc:scheduling_dra
+    name: Job Scheduling - Dynamic Resource Allocation
+    description: Shuffle tracking and external shuffle service requirements for DRA.
+    spark_version: 3.5.x
+    doc_file: docs/job-scheduling.md
+    section_anchor: "#dynamic-resource-allocation"
+    section_breadcrumb: "Job Scheduling > Dynamic Resource Allocation"
+    source_branch: branch-3.5
+  - id: doc:k8s_config
+    name: Running on Kubernetes - Configuration Properties
+    description: Kubernetes pod memoryOverheadFactor for PySpark and executor sizing.
+    spark_version: 3.5.x
+    doc_file: docs/running-on-kubernetes.md
+    section_anchor: "#configuration-properties"
+    section_breadcrumb: "Running Spark on Kubernetes > Configuration Properties"
+    source_branch: branch-3.5
+  - id: doc:yarn_config
+    name: Running on YARN - Configuration Properties
+    description: YARN container memoryOverhead and external shuffle service properties.
+    spark_version: 3.5.x
+    doc_file: docs/running-on-yarn.md
+    section_anchor: "#configuration-properties"
+    section_breadcrumb: "Running Spark on YARN > Configuration Properties"
+    source_branch: branch-3.5
+
+metrics:
+  - id: met:duration_ms
+    name: Task Wall Duration
+    description: Wall-clock task duration computed from finish_time_ms minus launch_time_ms.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: duration_ms
+    unit: MS
+    raw_json_unit: epoch_ms
+    conversion_rule: "finish_time_ms - launch_time_ms"
+  - id: met:executor_run_time_ms
+    name: Executor Run Time
+    description: Time spent executing task logic on the executor JVM.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: executor_run_time_ms
+    unit: MS
+    raw_json_unit: ms
+    conversion_rule: "* 1.0"
+  - id: met:executor_cpu_time_ms
+    name: Executor CPU Time
+    description: JVM thread CPU time converted from raw nanoseconds to milliseconds.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: executor_cpu_time_ms
+    unit: MS
+    raw_json_unit: ns
+    conversion_rule: "/ 1000000.0"
+  - id: met:jvm_gc_time_ms
+    name: JVM GC Time
+    description: Time spent in JVM garbage collection pauses during task execution.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: jvm_gc_time_ms
+    unit: MS
+    raw_json_unit: ms
+    conversion_rule: "* 1.0"
+  - id: met:disk_bytes_spilled
+    name: Disk Bytes Spilled
+    description: Compressed bytes spilled from execution memory to local disk.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: disk_bytes_spilled
+    unit: BYTES
+    raw_json_unit: bytes
+  - id: met:memory_bytes_spilled
+    name: Memory Bytes Spilled
+    description: Deserialized bytes spilled from execution memory.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: memory_bytes_spilled
+    unit: BYTES
+    raw_json_unit: bytes
+  - id: met:total_shuffle_read_bytes
+    name: Total Shuffle Read Bytes
+    description: Sum of local and remote shuffle bytes read by a reducer task.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: total_shuffle_read_bytes
+    unit: BYTES
+    raw_json_unit: bytes
+  - id: met:shuffle_bytes_written
+    name: Shuffle Bytes Written
+    description: Total shuffle bytes written by map tasks.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: shuffle_bytes_written
+    unit: BYTES
+    raw_json_unit: bytes
+  - id: met:shuffle_write_time_ms
+    name: Shuffle Write Time
+    description: Time spent writing shuffle blocks converted from raw nanoseconds.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: shuffle_write_time_ms
+    unit: MS
+    raw_json_unit: ns
+    conversion_rule: "/ 1000000.0"
+  - id: met:fetch_wait_time_ms
+    name: Shuffle Fetch Wait Time
+    description: Time tasks blocked waiting for remote shuffle blocks.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: fetch_wait_time_ms
+    unit: MS
+    raw_json_unit: ms
+  - id: met:input_bytes
+    name: Input Bytes Read
+    description: Bytes read from input data sources per scan task.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: input_bytes
+    unit: BYTES
+    raw_json_unit: bytes
+  - id: met:scheduler_delay_ms
+    name: Scheduler Delay
+    description: Derived task scheduling overhead excluding execution and serialization.
+    spark_version: 3.5.x
+    parquet_table: tasks
+    column_name: scheduler_delay_ms
+    unit: MS
+    raw_json_unit: derived_ms
+
+configs:
+  # A. Adaptive Query Execution
+  - id: cfg:aqe_enabled
+    name: AQE Master Toggle
+    description: Enables Adaptive Query Execution runtime re-optimization.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce, doc:sql_perf_skew_join]
+  - id: cfg:aqe_coalesce_enabled
+    name: AQE Coalesce Partitions Enabled
+    description: Dynamically coalesces contiguous small post-shuffle partitions.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.coalescePartitions.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:aqe_initial_part_num
+    name: AQE Initial Partition Number
+    description: Initial shuffle partition count before AQE coalescing merges small blocks.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.coalescePartitions.initialPartitionNum
+    default_value: "(none)"
+    value_type: COUNT
+    valid_range: ">= 1"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:aqe_min_part_size
+    name: AQE Min Partition Size
+    description: Minimum post-shuffle partition size after coalescing.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.coalescePartitions.minPartitionSize
+    default_value: "1m"
+    value_type: BYTES
+    valid_range: ">= 1b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:aqe_parallelism_first
+    name: AQE Parallelism First
+    description: When true, prioritizes cluster parallelism over advisoryPartitionSizeInBytes.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.coalescePartitions.parallelismFirst
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:aqe_advisory_size
+    name: AQE Advisory Partition Size
+    description: Target size in bytes of shuffle partitions during AQE coalescing and skew split.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.advisoryPartitionSizeInBytes
+    default_value: "64m"
+    value_type: BYTES
+    valid_range: ">= 1b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_coalesce, doc:sql_perf_skew_join]
+  - id: cfg:aqe_skew_enabled
+    name: AQE Skew Join Enabled
+    description: Dynamically detects and splits skewed partitions in sort-merge joins.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.skewJoin.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_skew_join]
+  - id: cfg:aqe_skew_factor
+    name: AQE Skewed Partition Factor
+    description: Median multiplier threshold to classify a join partition as skewed.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.skewJoin.skewedPartitionFactor
+    default_value: "5"
+    value_type: COUNT
+    valid_range: ">= 1"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_skew_join]
+  - id: cfg:aqe_skew_threshold
+    name: AQE Skewed Partition Threshold
+    description: Minimum byte size required for a partition to be classified as skewed.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes
+    default_value: "256m"
+    value_type: BYTES
+    valid_range: ">= 1b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_skew_join]
+  - id: cfg:aqe_force_skew
+    name: AQE Force Optimize Skewed Join
+    description: Allows AQE skew join optimization even when an extra shuffle is required.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.forceOptimizeSkewedJoin
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_skew_join]
+  - id: cfg:aqe_rebalance_skews
+    name: AQE Optimize Skews In Rebalance Partitions
+    description: Splits skewed partitions introduced by rebalance() (uses plural Skews).
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.optimizeSkewsInRebalancePartitions.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_rebalance_skew]
+  - id: cfg:aqe_local_shuffle_reader
+    name: AQE Local Shuffle Reader Enabled
+    description: Uses local shuffle reads when exchanges become redundant after BHJ conversion.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.localShuffleReader.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_smj_to_bhj]
+  - id: cfg:aqe_auto_broadcast
+    name: AQE Runtime Broadcast Join Threshold
+    description: Optional AQE runtime override for autoBroadcastJoinThreshold.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.autoBroadcastJoinThreshold
+    default_value: "(none)"
+    value_type: BYTES
+    valid_range: "-1 or >= 0"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_smj_to_bhj]
+  - id: cfg:aqe_non_empty_bhj_ratio
+    name: AQE Non-Empty Partition Ratio For Broadcast Join
+    description: Minimum non-empty partition ratio required for AQE broadcast join demotion check.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.nonEmptyPartitionRatioForBroadcastJoin
+    default_value: "0.2"
+    value_type: RATIO
+    valid_range: "0.0..1.0"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_smj_to_bhj]
+  - id: cfg:aqe_shj_local_map
+    name: AQE Max Shuffled Hash Join Local Map Threshold
+    description: Maximum local map size enabling runtime SMJ to ShuffledHashJoin conversion.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold
+    default_value: "0b"
+    value_type: BYTES
+    valid_range: ">= 0b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_smj_to_shj]
+
+  # B. Joins, Broadcast & Catalyst Optimizer
+  - id: cfg:shuffle_partitions
+    name: SQL Shuffle Partitions
+    description: Default partition count used when shuffling data for joins or aggregations.
+    spark_version: 3.5.x
+    config_key: spark.sql.shuffle.partitions
+    default_value: "200"
+    value_type: COUNT
+    valid_range: ">= 1"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:auto_broadcast_threshold
+    name: Static Auto Broadcast Join Threshold
+    description: Maximum table size in bytes to automatically broadcast during joins (10m default).
+    spark_version: 3.5.x
+    config_key: spark.sql.autoBroadcastJoinThreshold
+    default_value: "10485760"
+    value_type: BYTES
+    valid_range: "-1 or 0..8g"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:broadcast_timeout
+    name: Broadcast Timeout Seconds
+    description: Timeout in seconds for broadcast wait in BroadcastExchangeExec.
+    spark_version: 3.5.x
+    config_key: spark.sql.broadcastTimeout
+    default_value: "300"
+    value_type: SECONDS
+    valid_range: ">= -1"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:prefer_smj
+    name: Prefer Sort Merge Join
+    description: Prefers SortMergeJoin over ShuffledHashJoin when both are eligible.
+    spark_version: 3.5.x
+    config_key: spark.sql.join.preferSortMergeJoin
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_smj_to_shj]
+  - id: cfg:cross_join_enabled
+    name: Cross Join Enabled
+    description: Allows implicit Cartesian products when true (default true in Spark 3.5).
+    spark_version: 3.5.x
+    config_key: spark.sql.crossJoin.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:cbo_enabled
+    name: Cost-Based Optimizer Enabled
+    description: Enables Catalyst cost-based query optimization using catalog statistics.
+    spark_version: 3.5.x
+    config_key: spark.sql.cbo.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:cbo_join_reorder
+    name: CBO Join Reorder Enabled
+    description: Enables cost-based multi-way join reordering.
+    spark_version: 3.5.x
+    config_key: spark.sql.cbo.joinReorder.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:dpp_enabled
+    name: Dynamic Partition Pruning Enabled
+    description: Enables runtime dynamic partition pruning on star-schema joins.
+    spark_version: 3.5.x
+    config_key: spark.sql.optimizer.dynamicPartitionPruning.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:sort_before_repartition
+    name: Sort Before Repartition
+    description: Performs local sort prior to round-robin repartition to guarantee determinism.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.sortBeforeRepartition
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: INTERNAL
+    documented_in: [doc:sql_perf_other]
+
+  # C. File Sizing & Parquet I/O
+  - id: cfg:files_max_part_bytes
+    name: Max Partition Bytes
+    description: Maximum bytes packed into a single partition when reading files.
+    spark_version: 3.5.x
+    config_key: spark.sql.files.maxPartitionBytes
+    default_value: "134217728"
+    value_type: BYTES
+    valid_range: ">= 1b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:files_open_cost
+    name: File Open Cost In Bytes
+    description: Estimated cost to open a file used to bin-pack small input files per task.
+    spark_version: 3.5.x
+    config_key: spark.sql.files.openCostInBytes
+    default_value: "4194304"
+    value_type: BYTES
+    valid_range: ">= 0b"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:files_max_records
+    name: Max Records Per Output File
+    description: Upper bound on records written to a single file (0 means unlimited).
+    spark_version: 3.5.x
+    config_key: spark.sql.files.maxRecordsPerFile
+    default_value: "0"
+    value_type: COUNT
+    valid_range: ">= 0"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:sql_perf_other]
+  - id: cfg:parquet_filter_pushdown
+    name: Parquet Filter Pushdown
+    description: Enables Parquet predicate pushdown to skip row groups.
+    spark_version: 3.5.x
+    config_key: spark.sql.parquet.filterPushdown
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:parquet_config]
+  - id: cfg:parquet_merge_schema
+    name: Parquet Merge Schema
+    description: Merges schemas collected from all Parquet part-files on driver scan.
+    spark_version: 3.5.x
+    config_key: spark.sql.parquet.mergeSchema
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:parquet_merge]
+  - id: cfg:parquet_vectorized
+    name: Parquet Vectorized Reader Enabled
+    description: Decodes Parquet columns in vectorized columnar batches.
+    spark_version: 3.5.x
+    config_key: spark.sql.parquet.enableVectorizedReader
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:parquet_config]
+  - id: cfg:parquet_batch_size
+    name: Parquet Columnar Reader Batch Size
+    description: Number of rows decoded per vectorized Parquet batch.
+    spark_version: 3.5.x
+    config_key: spark.sql.parquet.columnarReaderBatchSize
+    default_value: "4096"
+    value_type: COUNT
+    valid_range: ">= 1"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:parquet_config]
+
+  # D. Memory, GC, Off-Heap & Driver Limits
+  - id: cfg:memory_fraction
+    name: Unified Memory Fraction
+    description: Fraction of usable JVM heap allocated to execution and storage memory.
+    spark_version: 3.5.x
+    config_key: spark.memory.fraction
+    default_value: "0.6"
+    value_type: RATIO
+    valid_range: "0.0..1.0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_memory, doc:tuning_memory]
+  - id: cfg:memory_storage_fraction
+    name: Unified Storage Memory Fraction
+    description: Fraction of unified memory immune to eviction by execution tasks.
+    spark_version: 3.5.x
+    config_key: spark.memory.storageFraction
+    default_value: "0.5"
+    value_type: RATIO
+    valid_range: "0.0..1.0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_memory, doc:tuning_memory]
+  - id: cfg:offheap_enabled
+    name: Off-Heap Memory Enabled
+    description: Enables Tungsten off-heap memory allocation to reduce JVM GC pressure.
+    spark_version: 3.5.x
+    config_key: spark.memory.offHeap.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_memory]
+  - id: cfg:offheap_size
+    name: Off-Heap Memory Size
+    description: Byte capacity of Tungsten off-heap memory pool per executor.
+    spark_version: 3.5.x
+    config_key: spark.memory.offHeap.size
+    default_value: "0"
+    value_type: BYTES
+    valid_range: ">= 0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_memory]
+  - id: cfg:executor_memory
+    name: Executor JVM Heap Memory
+    description: Amount of JVM heap memory allocated per executor process.
+    spark_version: 3.5.x
+    config_key: spark.executor.memory
+    default_value: "1g"
+    value_type: BYTES
+    valid_range: ">= 512m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_app_props, doc:tuning_memory]
+  - id: cfg:executor_mem_overhead
+    name: Executor Memory Overhead
+    description: Non-heap container memory reserved for Netty, PySpark, and native codecs.
+    spark_version: 3.5.x
+    config_key: spark.executor.memoryOverhead
+    default_value: "max(384m, 0.10*mem)"
+    value_type: BYTES
+    valid_range: ">= 384m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_exec_behavior, doc:k8s_config, doc:yarn_config]
+  - id: cfg:executor_mem_overhead_factor
+    name: Executor Memory Overhead Factor
+    description: Fractional multiplier for non-heap overhead (0.10 JVM, 0.40 K8s non-JVM).
+    spark_version: 3.5.x
+    config_key: spark.executor.memoryOverheadFactor
+    default_value: "0.10"
+    value_type: RATIO
+    valid_range: "> 0.0..1.0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_exec_behavior, doc:k8s_config]
+  - id: cfg:executor_pyspark_mem
+    name: Executor PySpark Memory
+    description: Explicit per-executor memory budget for Python worker processes.
+    spark_version: 3.5.x
+    config_key: spark.executor.pyspark.memory
+    default_value: "(unset)"
+    value_type: BYTES
+    valid_range: "> 0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_exec_behavior, doc:k8s_config]
+  - id: cfg:driver_max_result
+    name: Driver Max Result Size
+    description: Upper bound on serialized results returned from all partitions to driver.
+    spark_version: 3.5.x
+    config_key: spark.driver.maxResultSize
+    default_value: "1g"
+    value_type: BYTES
+    valid_range: "0 or >= 1m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_app_props]
+
+  # E. Shuffle, Compression, Network & Serialization
+  - id: cfg:bypass_merge_threshold
+    name: Shuffle Sort Bypass Merge Threshold
+    description: Partition threshold below which hash-based bypass shuffle writer is used.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.sort.bypassMergeThreshold
+    default_value: "200"
+    value_type: COUNT
+    valid_range: ">= 0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:shuffle_file_buffer
+    name: Shuffle File Buffer
+    description: In-memory buffer size for each shuffle file output stream.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.file.buffer
+    default_value: "32k"
+    value_type: BYTES
+    valid_range: ">= 1k"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:reducer_max_in_flight
+    name: Reducer Max Size In Flight
+    description: Maximum size of map outputs to fetch simultaneously from each reducer.
+    spark_version: 3.5.x
+    config_key: spark.reducer.maxSizeInFlight
+    default_value: "48m"
+    value_type: BYTES
+    valid_range: ">= 1m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:shuffle_spill_compress
+    name: Shuffle Spill Compress
+    description: Compresses execution spill data written to disk.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.spill.compress
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:io_compression_codec
+    name: IO Compression Codec
+    description: Codec used for shuffle, broadcast, and spill compression (lz4 or zstd).
+    spark_version: 3.5.x
+    config_key: spark.io.compression.codec
+    default_value: "lz4"
+    value_type: STRING
+    valid_range: "lz4|lzf|snappy|zstd"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_compression]
+  - id: cfg:shuffle_io_max_retries
+    name: Shuffle IO Max Retries
+    description: Maximum retry attempts on IOExceptions during shuffle block fetch.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.io.maxRetries
+    default_value: "3"
+    value_type: COUNT
+    valid_range: ">= 0"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:shuffle_io_retry_wait
+    name: Shuffle IO Retry Wait
+    description: Wait interval between shuffle block fetch retries.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.io.retryWait
+    default_value: "5s"
+    value_type: SECONDS
+    valid_range: ">= 0s"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_shuffle]
+  - id: cfg:network_timeout
+    name: Network Timeout
+    description: Default timeout for all Spark RPC and network interactions.
+    spark_version: 3.5.x
+    config_key: spark.network.timeout
+    default_value: "120s"
+    value_type: SECONDS
+    valid_range: "> heartbeat"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_networking]
+  - id: cfg:heartbeat_interval
+    name: Executor Heartbeat Interval
+    description: Interval between executor heartbeats sent to the driver.
+    spark_version: 3.5.x
+    config_key: spark.executor.heartbeatInterval
+    default_value: "10s"
+    value_type: SECONDS
+    valid_range: "< network.timeout"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_networking]
+  - id: cfg:serializer
+    name: Object Serializer
+    description: Serializer class for RDD shuffles, broadcasts, and cached objects.
+    spark_version: 3.5.x
+    config_key: spark.serializer
+    default_value: "org.apache.spark.serializer.JavaSerializer"
+    value_type: STRING
+    valid_range: "JavaSerializer|KryoSerializer"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_compression, doc:tuning_serialization]
+  - id: cfg:kryo_buffer_max
+    name: Kryo Serializer Max Buffer
+    description: Maximum allowable Kryo serialization buffer size (strictly below 2048m).
+    spark_version: 3.5.x
+    config_key: spark.kryoserializer.buffer.max
+    default_value: "64m"
+    value_type: BYTES
+    valid_range: "1m..2047m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_compression, doc:tuning_serialization]
+
+  # F. PySpark Arrow, Dynamic Allocation & Event Logging
+  - id: cfg:python_udf_arrow
+    name: Arrow-Optimized Python UDFs
+    description: Runs regular Python UDFs over Apache Arrow columnar batches (new in Spark 3.5).
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.pythonUDF.arrow.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: NEW_3_5
+    documented_in: [doc:arrow_python_udfs]
+  - id: cfg:arrow_pyspark_enabled
+    name: Arrow PySpark Conversion Enabled
+    description: Enables Apache Arrow for toPandas and createDataFrame conversions.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.arrow.pyspark.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:arrow_pandas]
+  - id: cfg:arrow_pyspark_fallback
+    name: Arrow PySpark Fallback Enabled
+    description: Silently falls back to non-Arrow conversion on unsupported schemas.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.arrow.pyspark.fallback.enabled
+    default_value: "true"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:arrow_pandas]
+  - id: cfg:arrow_max_records
+    name: Arrow Max Records Per Batch
+    description: Maximum number of records included in each Arrow record batch.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.arrow.maxRecordsPerBatch
+    default_value: "10000"
+    value_type: COUNT
+    valid_range: ">= 0"
+    scope: RUNTIME
+    status: ACTIVE
+    documented_in: [doc:arrow_pandas]
+  - id: cfg:dra_enabled
+    name: Dynamic Allocation Enabled
+    description: Scales executor count dynamically based on pending task load.
+    spark_version: 3.5.x
+    config_key: spark.dynamicAllocation.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_dra, doc:scheduling_dra]
+  - id: cfg:dra_shuffle_tracking
+    name: Dynamic Allocation Shuffle Tracking
+    description: Tracks active shuffle files on executors when external shuffle service is absent.
+    spark_version: 3.5.x
+    config_key: spark.dynamicAllocation.shuffleTracking.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_dra, doc:scheduling_dra]
+  - id: cfg:shuffle_service_enabled
+    name: External Shuffle Service Enabled
+    description: Preserves shuffle files outside executor JVMs for dynamic allocation.
+    spark_version: 3.5.x
+    config_key: spark.shuffle.service.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_dra, doc:yarn_config]
+  - id: cfg:eventlog_compress
+    name: Event Log Compression Enabled
+    description: Compresses Spark event logs on write (default false in Spark 3.5).
+    spark_version: 3.5.x
+    config_key: spark.eventLog.compress
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_spark_ui, doc:monitoring_event_log]
+  - id: cfg:eventlog_codec
+    name: Event Log Compression Codec
+    description: Compression codec used for Spark event logs (zstd default).
+    spark_version: 3.5.x
+    config_key: spark.eventLog.compression.codec
+    default_value: "zstd"
+    value_type: STRING
+    valid_range: "lz4|lzf|snappy|zstd"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_spark_ui, doc:monitoring_event_log]
+  - id: cfg:eventlog_rolling_enabled
+    name: Event Log Rolling Enabled
+    description: Splits long-running application event logs into rolling v2 segments.
+    spark_version: 3.5.x
+    config_key: spark.eventLog.rolling.enabled
+    default_value: "false"
+    value_type: BOOLEAN
+    valid_range: "true|false"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_spark_ui, doc:monitoring_event_log]
+  - id: cfg:eventlog_rolling_size
+    name: Event Log Rolling Max File Size
+    description: Maximum segment file size before rotating rolling event logs.
+    spark_version: 3.5.x
+    config_key: spark.eventLog.rolling.maxFileSize
+    default_value: "128m"
+    value_type: BYTES
+    valid_range: ">= 10m"
+    scope: STATIC
+    status: ACTIVE
+    documented_in: [doc:cfg_spark_ui, doc:monitoring_event_log]
+
+  # G. Deprecated Keys (strictly linked to replacement_key)
+  - id: cfg:dep_min_part_num
+    name: Deprecated AQE Min Partition Num
+    description: Deprecated partition lower bound replaced by minPartitionSize and parallelismFirst.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.coalescePartitions.minPartitionNum
+    default_value: "(deprecated)"
+    value_type: COUNT
+    valid_range: "deprecated"
+    scope: RUNTIME
+    status: DEPRECATED
+    replacement_key: cfg:aqe_min_part_size
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:dep_target_post_shuffle
+    name: Deprecated Target Post Shuffle Input Size
+    description: Legacy Spark 3.0 alias replaced by advisoryPartitionSizeInBytes.
+    spark_version: 3.5.x
+    config_key: spark.sql.adaptive.shuffle.targetPostShuffleInputSize
+    default_value: "(deprecated)"
+    value_type: BYTES
+    valid_range: "deprecated"
+    scope: RUNTIME
+    status: DEPRECATED
+    replacement_key: cfg:aqe_advisory_size
+    documented_in: [doc:sql_perf_coalesce]
+  - id: cfg:dep_arrow_enabled
+    name: Deprecated Arrow Enabled
+    description: Legacy alias replaced by spark.sql.execution.arrow.pyspark.enabled.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.arrow.enabled
+    default_value: "(deprecated)"
+    value_type: BOOLEAN
+    valid_range: "deprecated"
+    scope: RUNTIME
+    status: DEPRECATED
+    replacement_key: cfg:arrow_pyspark_enabled
+    documented_in: [doc:arrow_pandas]
+  - id: cfg:dep_arrow_fallback
+    name: Deprecated Arrow Fallback Enabled
+    description: Legacy alias replaced by spark.sql.execution.arrow.pyspark.fallback.enabled.
+    spark_version: 3.5.x
+    config_key: spark.sql.execution.arrow.fallback.enabled
+    default_value: "(deprecated)"
+    value_type: BOOLEAN
+    valid_range: "deprecated"
+    scope: RUNTIME
+    status: DEPRECATED
+    replacement_key: cfg:arrow_pyspark_fallback
+    documented_in: [doc:arrow_pandas]
+
+tradeoffs:
+  - id: trd:skew_replication
+    name: Opposite-Side Partition Replication
+    description: Splitting skewed join partitions replicates matching opposite-side partitions.
+    spark_version: 3.5.x
+    risk_level: MEDIUM
+    impacted_resource: network_shuffle_read
+    mitigation_note: Keep skewedPartitionThresholdInBytes strictly above advisoryPartitionSizeInBytes.
+  - id: trd:partition_overhead
+    name: Excess Partition Scheduler Overhead
+    description: Over-increasing shuffle partition counts raises task scheduling latency.
+    spark_version: 3.5.x
+    risk_level: LOW
+    impacted_resource: driver_scheduler
+    mitigation_note: Pair higher initialPartitionNum with AQE coalescePartitions.enabled=true.
+  - id: trd:parallelism_underutil
+    name: Core Under-Utilization With ParallelismFirst False
+    description: Disabling parallelismFirst can reduce parallelism on small datasets.
+    spark_version: 3.5.x
+    risk_level: LOW
+    impacted_resource: executor_cpu
+    mitigation_note: Size advisoryPartitionSizeInBytes so output partitions cover active cores.
+  - id: trd:broadcast_driver_oom
+    name: Driver Heap Expansion On Broadcast
+    description: Broadcast tables expand 3x-8x over Parquet size inside HashedRelation.
+    spark_version: 3.5.x
+    risk_level: HIGH
+    impacted_resource: driver_heap
+    mitigation_note: Keep broadcast threshold under 10% of driver heap and always under 8 GB cap.
+  - id: trd:overhead_heap_split
+    name: Fixed Container Memory Tradeoff
+    description: Raising memoryOverhead or offHeap shrinks JVM heap on fixed-RAM containers.
+    spark_version: 3.5.x
+    risk_level: MEDIUM
+    impacted_resource: container_ram
+    mitigation_note: Verify heap + overhead + offHeap + pysparkMem fits container limits.
+  - id: trd:compaction_io
+    name: Compaction Compute Cost
+    description: Rebalancing or coalescing small files adds write-stage shuffle or CPU cost.
+    spark_version: 3.5.x
+    risk_level: LOW
+    impacted_resource: storage_io
+    mitigation_note: Target 128 MB to 512 MB Parquet files rather than single-file coalesce(1).
+  - id: trd:crossjoin_guard
+    name: Strict Cross Join Guardrail
+    description: Setting crossJoin.enabled=false blocks implicit cross joins until made explicit.
+    spark_version: 3.5.x
+    risk_level: LOW
+    impacted_resource: query_compatibility
+    mitigation_note: Rewrite intentional tiny lookups using explicit crossJoin().
+  - id: trd:retry_latency
+    name: Delayed Failure Detection
+    description: Raising shuffle retries and network timeouts delays detection of dead nodes.
+    spark_version: 3.5.x
+    risk_level: MEDIUM
+    impacted_resource: wall_clock_latency
+    mitigation_note: Resolve underlying OOM or GC pauses before increasing network timeouts.
+  - id: trd:arrow_type_coercion
+    name: Strict Arrow Type Coercion
+    description: Arrow Python UDFs enforce stricter schema coercion than pickled Python UDFs.
+    spark_version: 3.5.x
+    risk_level: MEDIUM
+    impacted_resource: udf_correctness
+    mitigation_note: Validate edge-case nulls and numeric casts in staging or rewrite in SQL.
+  - id: trd:ser_cache_cpu
+    name: Serialized Cache Deserialization CPU
+    description: Switching to MEMORY_AND_DISK_SER trades CPU deserialization for lower heap usage.
+    spark_version: 3.5.x
+    risk_level: LOW
+    impacted_resource: executor_cpu
+    mitigation_note: Pair with KryoSerializer and unpersist immediately after reuse completes.
+
+actions:
+  - id: act:enable_aqe_skew_join
+    name: Enable and Calibrate AQE Skew Join
+    description: Enable AQE skewJoin and calibrate threshold/factor plus isolate NULL join keys.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:aqe_enabled
+      - cfg:aqe_skew_enabled
+      - cfg:aqe_skew_factor
+      - cfg:aqe_skew_threshold
+      - cfg:aqe_advisory_size
+      - cfg:aqe_force_skew
+    incurs_tradeoffs: [trd:skew_replication]
+    documented_in: [doc:sql_perf_skew_join]
+  - id: act:tune_execution_spill
+    name: Increase Parallelism and Rebalance Unified Memory
+    description: Increase shuffle parallelism via AQE, lower storageFraction, and prune wide columns.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:aqe_enabled
+      - cfg:aqe_coalesce_enabled
+      - cfg:aqe_initial_part_num
+      - cfg:memory_fraction
+      - cfg:memory_storage_fraction
+      - cfg:io_compression_codec
+    incurs_tradeoffs: [trd:partition_overhead]
+    documented_in: [doc:tuning_memory, doc:cfg_memory]
+  - id: act:coalesce_tiny_shuffle
+    name: Enable AQE Post-Shuffle Coalescing
+    description: Coalesce small shuffle partitions and disable parallelismFirst for batch rollups.
+    spark_version: 3.5.x
+    action_type: CONFIG_PATCH
+    priority_order: 1
+    tunes_configs:
+      - cfg:aqe_enabled
+      - cfg:aqe_coalesce_enabled
+      - cfg:aqe_parallelism_first
+      - cfg:aqe_advisory_size
+      - cfg:aqe_min_part_size
+    incurs_tradeoffs: [trd:parallelism_underutil]
+    documented_in: [doc:sql_perf_coalesce]
+  - id: act:prune_redundant_exchange
+    name: Remove Redundant Repartition and Prune Columns
+    description: Eliminate duplicate Exchange operators and project only needed columns pre-shuffle.
+    spark_version: 3.5.x
+    action_type: CODE_REWRITE
+    priority_order: 2
+    tunes_configs: [cfg:aqe_enabled, cfg:aqe_local_shuffle_reader]
+    incurs_tradeoffs: [trd:partition_overhead]
+    documented_in: [doc:sql_perf_coalesce]
+  - id: act:tune_shuffle_fetch_buffers
+    name: Tune Shuffle Read and Write Buffers
+    description: Increase shuffle file buffer and reducer in-flight budget when network wait dominates.
+    spark_version: 3.5.x
+    action_type: CONFIG_PATCH
+    priority_order: 2
+    tunes_configs: [cfg:shuffle_file_buffer, cfg:reducer_max_in_flight]
+    incurs_tradeoffs: [trd:overhead_heap_split]
+    documented_in: [doc:cfg_shuffle]
+  - id: act:enable_broadcast_join
+    name: Raise Broadcast Threshold and Prune Dimension Columns
+    description: Tune autoBroadcastJoinThreshold and project build-side columns to trigger BroadcastHashJoin.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:auto_broadcast_threshold
+      - cfg:aqe_auto_broadcast
+      - cfg:aqe_local_shuffle_reader
+    incurs_tradeoffs: [trd:broadcast_driver_oom]
+    documented_in: [doc:sql_perf_smj_to_bhj, doc:sql_perf_other]
+  - id: act:disable_unsafe_broadcast
+    name: Cap Broadcast Size and Fall Back to SMJ/SHJ
+    description: Remove oversized broadcast hints and stay strictly under the 8 GB BroadcastExchangeExec cap.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:auto_broadcast_threshold
+      - cfg:broadcast_timeout
+      - cfg:aqe_shj_local_map
+    incurs_tradeoffs: [trd:broadcast_driver_oom]
+    documented_in: [doc:sql_perf_smj_to_shj, doc:sql_perf_other]
+  - id: act:tune_gc_and_overhead
+    name: Tune Memory Overhead, Kryo, and Off-Heap
+    description: Raise memoryOverhead for exit-137 kills and adopt KryoSerializer to curb GC pauses.
+    spark_version: 3.5.x
+    action_type: CONFIG_PATCH
+    priority_order: 1
+    tunes_configs:
+      - cfg:executor_mem_overhead
+      - cfg:executor_mem_overhead_factor
+      - cfg:serializer
+      - cfg:offheap_enabled
+      - cfg:offheap_size
+    incurs_tradeoffs: [trd:overhead_heap_split]
+    documented_in: [doc:tuning_gc, doc:cfg_exec_behavior, doc:k8s_config]
+  - id: act:compact_small_files
+    name: Bin-Pack Small Input Files and Rebalance Output
+    description: Restore 128 MB maxPartitionBytes and 4 MB openCostInBytes and rebalance writes.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:files_max_part_bytes
+      - cfg:files_open_cost
+      - cfg:aqe_rebalance_skews
+      - cfg:parquet_merge_schema
+    incurs_tradeoffs: [trd:compaction_io]
+    documented_in: [doc:sql_perf_other, doc:parquet_merge]
+  - id: act:fix_catalyst_antipatterns
+    name: Enforce Sargable Filters and Disable Implicit Cross Joins
+    description: Rewrite range/UDF predicates for Parquet pushdown and keep vectorized reader enabled.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:cross_join_enabled
+      - cfg:parquet_filter_pushdown
+      - cfg:parquet_vectorized
+      - cfg:dpp_enabled
+    incurs_tradeoffs: [trd:crossjoin_guard]
+    documented_in: [doc:parquet_config, doc:sql_perf_other]
+  - id: act:harden_shuffle_and_dra
+    name: Enable Shuffle Tracking and Cap Driver Result Size
+    description: Pair dynamic allocation with shuffleTracking and keep driver.maxResultSize bounded.
+    spark_version: 3.5.x
+    action_type: CONFIG_PATCH
+    priority_order: 1
+    tunes_configs:
+      - cfg:dra_shuffle_tracking
+      - cfg:shuffle_io_max_retries
+      - cfg:shuffle_io_retry_wait
+      - cfg:network_timeout
+      - cfg:heartbeat_interval
+      - cfg:driver_max_result
+    incurs_tradeoffs: [trd:retry_latency]
+    documented_in: [doc:cfg_dra, doc:cfg_networking, doc:cfg_app_props]
+  - id: act:eliminate_python_udf
+    name: Rewrite Python UDF in Native SQL or Enable Arrow Python UDFs
+    description: Replace row-by-row pickled UDFs with Catalyst expressions or Spark 3.5 Arrow UDFs.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:python_udf_arrow
+      - cfg:arrow_pyspark_enabled
+      - cfg:arrow_max_records
+      - cfg:serializer
+    incurs_tradeoffs: [trd:arrow_type_coercion]
+    documented_in: [doc:arrow_python_udfs, doc:arrow_pandas]
+  - id: act:fix_cache_lifecycle
+    name: Prune Before Persist, Use Serialized Storage, and Unpersist
+    description: Switch from MEMORY_ONLY to MEMORY_AND_DISK_SER, lower storageFraction, and unpersist.
+    spark_version: 3.5.x
+    action_type: HYBRID
+    priority_order: 1
+    tunes_configs:
+      - cfg:memory_storage_fraction
+      - cfg:serializer
+      - cfg:aqe_coalesce_enabled
+    incurs_tradeoffs: [trd:ser_cache_cpu]
+    documented_in: [doc:sql_perf_cache, doc:tuning_memory]
+
+root_causes:
+  - id: rc:bn01_skew
+    name: Hot Key Partition Skew and Unsplit Stragglers
+    description: Skewed join or aggregation keys overload a single reducer task while AQE skew split is disabled or uncalibrated.
+    spark_version: 3.5.x
+    bottleneck_family: BN-01
+    mechanism: Hash partitioning routes hot keys and NULLs to one reducer, creating severe task duration and shuffle-read skew.
+    resolved_by: [act:enable_aqe_skew_join]
+    documented_in: [doc:sql_perf_skew_join, doc:sql_perf_rebalance_skew]
+  - id: rc:bn02_spill
+    name: Execution Memory Pool Exhaustion and Disk Spill
+    description: Undersized shuffle partition count or wide sort/window state exceeds per-core Tungsten execution memory.
+    spark_version: 3.5.x
+    bottleneck_family: BN-02
+    mechanism: UnsafeExternalSorter spills deserialized memory buffers to local disk when task partitions exceed execution memory.
+    resolved_by: [act:tune_execution_spill]
+    documented_in: [doc:tuning_memory, doc:cfg_memory]
+  - id: rc:bn03_shuffle
+    name: Excessive Shuffle Volume and Tiny Reducer Partitions
+    description: Redundant Exchange nodes or disabled AQE coalescing create unnecessary network I/O and sub-second task scheduling overhead.
+    spark_version: 3.5.x
+    bottleneck_family: BN-03
+    mechanism: Unpruned wide shuffles amplify bytes written while uncoalesced partitions spend wall time in scheduler delay.
+    resolved_by:
+      - act:coalesce_tiny_shuffle
+      - act:prune_redundant_exchange
+      - act:tune_shuffle_fetch_buffers
+    documented_in: [doc:sql_perf_coalesce, doc:cfg_shuffle]
+  - id: rc:bn04_broadcast
+    name: Suboptimal Broadcast Join Threshold or Broadcast Exhaustion
+    description: Small build tables slightly exceed 10m default threshold causing SMJ, or oversized broadcasts trigger driver OOM/8 GB cap.
+    spark_version: 3.5.x
+    bottleneck_family: BN-04
+    mechanism: BroadcastExchangeExec builds an in-memory HashedRelation on the driver subject to a hard 8 GB / 512M row safety cap.
+    resolved_by: [act:enable_broadcast_join, act:disable_unsafe_broadcast]
+    documented_in: [doc:sql_perf_smj_to_bhj, doc:sql_perf_smj_to_shj, doc:sql_perf_other]
+  - id: rc:bn05_gc_overhead
+    name: JVM Heap GC Thrashing and Non-Heap Container Kills
+    description: Heavy object allocation causes high JVM GC pause percentages or native/PySpark memory exceeds memoryOverhead causing exit 137.
+    spark_version: 3.5.x
+    bottleneck_family: BN-05
+    mechanism: Deserialized Java objects inflate heap churn while Netty, Arrow, and Python workers consume container non-heap memory.
+    resolved_by: [act:tune_gc_and_overhead]
+    documented_in: [doc:tuning_gc, doc:cfg_exec_behavior, doc:k8s_config]
+  - id: rc:bn06_small_files
+    name: Uncompacted Small Input Files and Excess Read Tasks
+    description: Hundreds of tiny Parquet files with low maxPartitionBytes or openCostInBytes spawn excessive short scan tasks.
+    spark_version: 3.5.x
+    bottleneck_family: BN-06
+    mechanism: Per-file S3/HDFS open overhead and task scheduling dominate actual Parquet decoding work.
+    resolved_by: [act:compact_small_files, act:coalesce_tiny_shuffle]
+    documented_in: [doc:sql_perf_other, doc:parquet_merge]
+  - id: rc:bn07_catalyst
+    name: Catalyst Physical Plan Anti-Patterns
+    description: Implicit Cartesian products, non-sargable filters, or disabled Parquet vectorized reader bypass Catalyst optimizations.
+    spark_version: 3.5.x
+    bottleneck_family: BN-07
+    mechanism: Missing equijoin keys produce O(N*M) nested-loop joins while UDFs block Parquet filter pushdown and partition pruning.
+    resolved_by: [act:fix_catalyst_antipatterns]
+    documented_in: [doc:parquet_config, doc:sql_perf_other]
+  - id: rc:bn08_fetch_driver
+    name: FetchFailed Cascade, Executor Loss, and Driver Stalls
+    description: Lost upstream block managers, missing DRA shuffle tracking, or oversized driver collects trigger stage retries and idle gaps.
+    spark_version: 3.5.x
+    bottleneck_family: BN-08
+    mechanism: Shuffle fetch failures abort downstream stages and force full upstream recomputation across the lineage.
+    resolved_by: [act:harden_shuffle_and_dra]
+    documented_in: [doc:cfg_dra, doc:cfg_networking, doc:cfg_app_props]
+  - id: rc:bn09_python_udf
+    name: Row-by-Row Pickled Python UDF Serialization
+    description: Standard Python UDFs execute via BatchEvalPython socket IPC, bypassing Catalyst WholeStageCodegen and Arrow batching.
+    spark_version: 3.5.x
+    bottleneck_family: BN-09
+    mechanism: JVM threads stall waiting on pickled row IPC to Python workers while Arrow Python UDF optimization defaults to false in 3.5.
+    resolved_by: [act:eliminate_python_udf]
+    documented_in: [doc:arrow_python_udfs, doc:arrow_pandas]
+  - id: rc:bn10_cache
+    name: Unpersisted MEMORY_ONLY Cache Starvation
+    description: Unpruned deserialized MEMORY_ONLY caches never unpersisted occupy unified storage memory and starve execution tasks.
+    spark_version: 3.5.x
+    bottleneck_family: BN-10
+    mechanism: Retained storage blocks up to storageFraction are immune from eviction by execution shuffles and sorts.
+    resolved_by: [act:fix_cache_lifecycle]
+    documented_in: [doc:sql_perf_cache, doc:tuning_memory]
+
+error_signatures:
+  - id: err:fetch_failed
+    name: FetchFailedException
+    description: Shuffle block fetch failure from lost or unresponsive upstream executor.
+    spark_version: 3.5.x
+    regex_pattern: "FetchFailed|MetadataFetchFailedException"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn08_fetch_driver
+  - id: err:broadcast_8gb
+    name: Broadcast 8GB Hard Cap Exceeded
+    description: BroadcastExchangeExec rejected table exceeding 8 GB or 512M rows.
+    spark_version: 3.5.x
+    regex_pattern: "Cannot broadcast the table that is larger than 8GB|512M"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn04_broadcast
+  - id: err:broadcast_timeout
+    name: Broadcast Future Timeout
+    description: Upstream scan feeding broadcast exceeded spark.sql.broadcastTimeout.
+    spark_version: 3.5.x
+    regex_pattern: "Futures timed out after|Could not execute broadcast"
+    source_event: SparkListenerSQLExecutionEnd
+    indicates_cause: rc:bn04_broadcast
+  - id: err:driver_oom_bhj
+    name: BroadcastExchange Driver OOM
+    description: Driver or executor ran out of heap building a HashedRelation.
+    spark_version: 3.5.x
+    regex_pattern: "(BroadcastExchange|HashedRelation).*OutOfMemoryError"
+    source_event: SparkListenerJobEnd
+    indicates_cause: rc:bn04_broadcast
+  - id: err:oom_exit_137
+    name: Container OOMKilled Exit Code 137
+    description: OS or cluster manager killed executor container for exceeding memory limits.
+    spark_version: 3.5.x
+    regex_pattern: "Exit code[: ]*137|OOMKilled|Container killed .* exceeding .*memory limits"
+    source_event: SparkListenerExecutorRemoved
+    indicates_cause: rc:bn05_gc_overhead
+  - id: err:gc_overhead_oom
+    name: GC Overhead Limit Exceeded
+    description: JVM spent excessive CPU time in garbage collection with minimal recovery.
+    spark_version: 3.5.x
+    regex_pattern: "GC overhead limit exceeded"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn05_gc_overhead
+  - id: err:heap_oom
+    name: Java Heap Space OOM
+    description: Executor or driver JVM heap exhausted during task or broadcast execution.
+    spark_version: 3.5.x
+    regex_pattern: "java\\.lang\\.OutOfMemoryError: Java heap space"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn05_gc_overhead
+  - id: err:executor_lost
+    name: ExecutorLostFailure Heartbeat Timeout
+    description: Driver lost contact with executor past network.timeout.
+    spark_version: 3.5.x
+    regex_pattern: "ExecutorLostFailure|Executor heartbeat timed out"
+    source_event: SparkListenerExecutorRemoved
+    indicates_cause: rc:bn08_fetch_driver
+  - id: err:kryo_buffer
+    name: Kryo Buffer Overflow
+    description: Serialized object exceeded spark.kryoserializer.buffer.max.
+    spark_version: 3.5.x
+    regex_pattern: "KryoException: Buffer overflow"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn09_python_udf
+  - id: err:python_udf
+    name: Python Worker Pickling or UDF Failure
+    description: Python worker raised PicklingError or PythonException during UDF evaluation.
+    spark_version: 3.5.x
+    regex_pattern: "PicklingError|PythonException"
+    source_event: SparkListenerTaskEnd
+    indicates_cause: rc:bn09_python_udf
+
+symptoms:
+  - id: sym:dr01_skew
+    name: Data Skew and Straggler Tasks
+    description: High max/p50 task duration and shuffle-read ratio within a stage.
+    spark_version: 3.5.x
+    detection_rule_id: DR-01
+    default_severity: CRITICAL
+    measured_by: [met:duration_ms, met:total_shuffle_read_bytes]
+    indicates_causes: [rc:bn01_skew]
+  - id: sym:dr02_spill
+    name: Execution Memory and Disk Spill
+    description: Significant disk_bytes_spilled or memory_bytes_spilled during sort/aggregate stages.
+    spark_version: 3.5.x
+    detection_rule_id: DR-02
+    default_severity: CRITICAL
+    measured_by: [met:disk_bytes_spilled, met:memory_bytes_spilled]
+    indicates_causes: [rc:bn02_spill]
+  - id: sym:dr03_shuffle_amp
+    name: Shuffle Amplification and Redundant Exchanges
+    description: High shuffle-written-to-input byte ratio or excessive Exchange operators.
+    spark_version: 3.5.x
+    detection_rule_id: DR-03
+    default_severity: HIGH
+    measured_by: [met:shuffle_bytes_written, met:input_bytes, met:shuffle_write_time_ms]
+    indicates_causes: [rc:bn03_shuffle]
+  - id: sym:dr04_tiny_shuffle
+    name: Tiny Shuffle Partitions and Scheduler Delay
+    description: Majority of shuffle reducer tasks complete under 500 ms with elevated scheduler delay.
+    spark_version: 3.5.x
+    detection_rule_id: DR-04
+    default_severity: HIGH
+    measured_by: [met:total_shuffle_read_bytes, met:scheduler_delay_ms, met:duration_ms]
+    indicates_causes: [rc:bn03_shuffle]
+  - id: sym:dr05_fetch_wait
+    name: Shuffle Fetch Wait Saturation
+    description: High fraction of executor run time blocked waiting on remote shuffle fetches.
+    spark_version: 3.5.x
+    detection_rule_id: DR-05
+    default_severity: HIGH
+    measured_by: [met:fetch_wait_time_ms, met:executor_run_time_ms]
+    indicates_causes: [rc:bn03_shuffle, rc:bn08_fetch_driver]
+  - id: sym:dr06_missed_broadcast
+    name: Missed Broadcast Join Opportunity
+    description: SortMergeJoin executed despite a small build-side relation under 100 MiB.
+    spark_version: 3.5.x
+    detection_rule_id: DR-06
+    default_severity: HIGH
+    measured_by: [met:shuffle_bytes_written]
+    indicates_causes: [rc:bn04_broadcast]
+  - id: sym:dr07_broadcast_failure
+    name: Broadcast OOM, Timeout, or 8 GB Hard Cap
+    description: BroadcastExchangeExec timed out, exceeded 8 GB cap, or caused driver OOM.
+    spark_version: 3.5.x
+    detection_rule_id: DR-07
+    default_severity: CRITICAL
+    measured_by: [met:duration_ms]
+    indicates_causes: [rc:bn04_broadcast]
+  - id: sym:dr08_gc_pressure
+    name: JVM GC Pressure
+    description: High ratio of JVM GC pause time relative to executor run time.
+    spark_version: 3.5.x
+    detection_rule_id: DR-08
+    default_severity: HIGH
+    measured_by: [met:jvm_gc_time_ms, met:executor_run_time_ms]
+    indicates_causes: [rc:bn05_gc_overhead]
+  - id: sym:dr09_executor_loss
+    name: Executor Loss and Exit 137 Kills
+    description: Executor removed mid-job with OOMKilled, exit 137, or heartbeat timeout.
+    spark_version: 3.5.x
+    detection_rule_id: DR-09
+    default_severity: CRITICAL
+    measured_by: [met:duration_ms]
+    indicates_causes: [rc:bn05_gc_overhead, rc:bn08_fetch_driver]
+  - id: sym:dr10_small_files
+    name: Small Input Files and Excess Scan Tasks
+    description: Scan stage launches excessive tiny read tasks with low median input bytes.
+    spark_version: 3.5.x
+    detection_rule_id: DR-10
+    default_severity: CRITICAL
+    measured_by: [met:input_bytes, met:scheduler_delay_ms]
+    indicates_causes: [rc:bn06_small_files]
+  - id: sym:dr11_fetch_failed
+    name: FetchFailed Cascade and Stage Retries
+    description: Task FetchFailed events trigger upstream stage recomputation storms.
+    spark_version: 3.5.x
+    detection_rule_id: DR-11
+    default_severity: CRITICAL
+    measured_by: [met:fetch_wait_time_ms]
+    indicates_causes: [rc:bn08_fetch_driver]
+  - id: sym:dr12_python_udf
+    name: Python UDF Row-by-Row CPU Starvation
+    description: Plan invokes BatchEvalPython with low JVM CPU efficiency due to pickle IPC.
+    spark_version: 3.5.x
+    detection_rule_id: DR-12
+    default_severity: CRITICAL
+    measured_by: [met:executor_cpu_time_ms, met:executor_run_time_ms]
+    indicates_causes: [rc:bn09_python_udf]
+  - id: sym:dr13_cache_misuse
+    name: Cache Misuse and Storage Starvation
+    description: Unpersisted MEMORY_ONLY cache blocks occupy storage memory and starve execution.
+    spark_version: 3.5.x
+    detection_rule_id: DR-13
+    default_severity: HIGH
+    measured_by: [met:disk_bytes_spilled]
+    indicates_causes: [rc:bn10_cache]
+  - id: sym:dr14_driver_bottleneck
+    name: Driver Idle Gaps and Result Serialization
+    description: Significant wall time spent idle between stages or serializing large driver results.
+    spark_version: 3.5.x
+    detection_rule_id: DR-14
+    default_severity: HIGH
+    measured_by: [met:duration_ms]
+    indicates_causes: [rc:bn08_fetch_driver]
+
+dependency_rules:
+  - id: dep:01
+    name: DEP-01 Coalesce Requires AQE
+    description: Coalescing post-shuffle partitions requires spark.sql.adaptive.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_coalesce_enabled
+    depends_on_config: cfg:aqe_enabled
+    condition_expr: "spark.sql.adaptive.enabled == true"
+    violation_effect: "Silent no-op; shuffle partitions do not coalesce."
+  - id: dep:02
+    name: DEP-02 MinPartitionSize Requires Coalesce
+    description: minPartitionSize requires coalescePartitions.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_min_part_size
+    depends_on_config: cfg:aqe_coalesce_enabled
+    condition_expr: "spark.sql.adaptive.coalescePartitions.enabled == true"
+    violation_effect: "Silent no-op."
+  - id: dep:03
+    name: DEP-03 ParallelismFirst Requires Coalesce
+    description: parallelismFirst requires coalescePartitions.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_parallelism_first
+    depends_on_config: cfg:aqe_coalesce_enabled
+    condition_expr: "spark.sql.adaptive.coalescePartitions.enabled == true"
+    violation_effect: "Silent no-op."
+  - id: dep:04
+    name: DEP-04 InitialPartitionNum Requires Coalesce
+    description: initialPartitionNum requires coalescePartitions.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_initial_part_num
+    depends_on_config: cfg:aqe_coalesce_enabled
+    condition_expr: "spark.sql.adaptive.coalescePartitions.enabled == true"
+    violation_effect: "Falls back to spark.sql.shuffle.partitions."
+  - id: dep:05
+    name: DEP-05 SkewJoin Requires AQE
+    description: skewJoin.enabled requires spark.sql.adaptive.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_skew_enabled
+    depends_on_config: cfg:aqe_enabled
+    condition_expr: "spark.sql.adaptive.enabled == true"
+    violation_effect: "Silent no-op; skew joins stay unsplit."
+  - id: dep:06
+    name: DEP-06 SkewFactor Requires SkewJoin
+    description: skewedPartitionFactor requires skewJoin.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_skew_factor
+    depends_on_config: cfg:aqe_skew_enabled
+    condition_expr: "spark.sql.adaptive.skewJoin.enabled == true"
+    violation_effect: "Ignored at runtime."
+  - id: dep:07
+    name: DEP-07 SkewThreshold Requires SkewJoin
+    description: skewedPartitionThresholdInBytes requires skewJoin.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_skew_threshold
+    depends_on_config: cfg:aqe_skew_enabled
+    condition_expr: "spark.sql.adaptive.skewJoin.enabled == true"
+    violation_effect: "Ignored at runtime."
+  - id: dep:08
+    name: DEP-08 ForceOptimizeSkew Requires SkewJoin
+    description: forceOptimizeSkewedJoin requires skewJoin.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_force_skew
+    depends_on_config: cfg:aqe_skew_enabled
+    condition_expr: "spark.sql.adaptive.skewJoin.enabled == true"
+    violation_effect: "Ignored at runtime."
+  - id: dep:09
+    name: DEP-09 RebalanceSkews Requires AQE
+    description: optimizeSkewsInRebalancePartitions requires AQE enabled.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_rebalance_skews
+    depends_on_config: cfg:aqe_enabled
+    condition_expr: "spark.sql.adaptive.enabled == true"
+    violation_effect: "Rebalance skew splitting disabled."
+  - id: dep:10
+    name: DEP-10 LocalShuffleReader Requires AQE
+    description: localShuffleReader requires AQE enabled.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_local_shuffle_reader
+    depends_on_config: cfg:aqe_enabled
+    condition_expr: "spark.sql.adaptive.enabled == true"
+    violation_effect: "Local shuffle reader optimization skipped."
+  - id: dep:11
+    name: DEP-11 SHJ Local Map Requires AQE
+    description: maxShuffledHashJoinLocalMapThreshold requires AQE enabled.
+    spark_version: 3.5.x
+    source_config: cfg:aqe_shj_local_map
+    depends_on_config: cfg:aqe_enabled
+    condition_expr: "spark.sql.adaptive.enabled == true"
+    violation_effect: "Runtime SMJ-to-SHJ conversion skipped."
+  - id: dep:12
+    name: DEP-12 OffHeap Size Requires OffHeap Enabled
+    description: spark.memory.offHeap.size requires spark.memory.offHeap.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:offheap_size
+    depends_on_config: cfg:offheap_enabled
+    condition_expr: "spark.memory.offHeap.enabled == true"
+    violation_effect: "Off-heap bytes are never allocated."
+  - id: dep:13
+    name: DEP-13 JoinReorder Requires CBO Enabled
+    description: cbo.joinReorder.enabled requires spark.sql.cbo.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:cbo_join_reorder
+    depends_on_config: cfg:cbo_enabled
+    condition_expr: "spark.sql.cbo.enabled == true"
+    violation_effect: "Join reorder optimizer skipped."
+  - id: dep:14
+    name: DEP-14 DynamicAllocation Requires Shuffle Persistence
+    description: dynamicAllocation requires shuffleTracking or external shuffle service.
+    spark_version: 3.5.x
+    source_config: cfg:dra_enabled
+    depends_on_config: cfg:dra_shuffle_tracking
+    condition_expr: "shuffle.service.enabled == true OR shuffleTracking.enabled == true"
+    violation_effect: "Idle executor eviction destroys shuffle files causing FetchFailed."
+  - id: dep:15
+    name: DEP-15 Arrow Python UDF Requires PyArrow
+    description: pythonUDF.arrow.enabled requires pyarrow on driver and executors.
+    spark_version: 3.5.x
+    source_config: cfg:python_udf_arrow
+    depends_on_config: cfg:arrow_pyspark_enabled
+    condition_expr: "pyarrow installed across cluster"
+    violation_effect: "ImportError or worker failure during Arrow UDF execution."
+  - id: dep:16
+    name: DEP-16 EventLog Rolling MaxFileSize Requires Rolling Enabled
+    description: eventLog.rolling.maxFileSize requires rolling.enabled=true.
+    spark_version: 3.5.x
+    source_config: cfg:eventlog_rolling_size
+    depends_on_config: cfg:eventlog_rolling_enabled
+    condition_expr: "spark.eventLog.rolling.enabled == true"
+    violation_effect: "Rolling size threshold ignored."
+
+conflict_rules:
+  - id: cnf:01
+    name: CNF-01 Heartbeat Exceeds Network Timeout
+    description: Executor heartbeat interval must be strictly less than network timeout.
+    spark_version: 3.5.x
+    left_config: cfg:heartbeat_interval
+    right_config: cfg:network_timeout
+    conflict_type: HARD_ERROR
+    invariant_expr: "heartbeatInterval < network.timeout"
+    resolution: Keep network.timeout at least 3x to 12x larger than heartbeatInterval.
+  - id: cnf:02
+    name: CNF-02 Skew Threshold Not Above Advisory Size
+    description: Skew split threshold must strictly exceed advisory target partition size.
+    spark_version: 3.5.x
+    left_config: cfg:aqe_skew_threshold
+    right_config: cfg:aqe_advisory_size
+    conflict_type: PERF_REGRESSION
+    invariant_expr: "skewedPartitionThresholdInBytes > advisoryPartitionSizeInBytes"
+    resolution: Raise skewedPartitionThresholdInBytes above advisoryPartitionSizeInBytes.
+  - id: cnf:03
+    name: CNF-03 ParallelismFirst Masks Advisory Size
+    description: parallelismFirst=true can prevent AQE from merging partitions up to advisory size.
+    spark_version: 3.5.x
+    left_config: cfg:aqe_parallelism_first
+    right_config: cfg:aqe_advisory_size
+    conflict_type: SILENT_NOOP
+    invariant_expr: "parallelismFirst == false when reducing tiny shuffle tasks"
+    resolution: Set spark.sql.adaptive.coalescePartitions.parallelismFirst=false.
+  - id: cnf:04
+    name: CNF-04 Broadcast Threshold Exceeds 8 GB Hard Cap
+    description: BroadcastExchangeExec aborts any table larger than 8 GB regardless of threshold.
+    spark_version: 3.5.x
+    left_config: cfg:auto_broadcast_threshold
+    right_config: cfg:aqe_auto_broadcast
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "autoBroadcastJoinThreshold <= 8g"
+    resolution: Keep broadcast threshold at or below 256m (under 10% of driver heap).
+  - id: cnf:05
+    name: CNF-05 AQE Broadcast Overrides Static Disable
+    description: Positive adaptive.autoBroadcastJoinThreshold overrides static -1 setting.
+    spark_version: 3.5.x
+    left_config: cfg:auto_broadcast_threshold
+    right_config: cfg:aqe_auto_broadcast
+    conflict_type: SILENT_OVERRIDE
+    invariant_expr: "align static and adaptive autoBroadcastJoinThreshold"
+    resolution: Set both thresholds consistently or unset adaptive override when disabling BHJ.
+  - id: cnf:06
+    name: CNF-06 Unbounded Driver Max Result Size
+    description: Setting spark.driver.maxResultSize=0 removes driver OOM protection.
+    spark_version: 3.5.x
+    left_config: cfg:driver_max_result
+    right_config: cfg:executor_memory
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "driver.maxResultSize > 0"
+    resolution: Set an explicit bounded limit such as 1g to 4g.
+  - id: cnf:07
+    name: CNF-07 Container Memory Budget Oversubscription
+    description: Combined heap, overhead, offHeap, and PySpark memory must fit container RAM.
+    spark_version: 3.5.x
+    left_config: cfg:executor_memory
+    right_config: cfg:offheap_size
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "heap + overhead + offHeap + pysparkMem <= container_ram"
+    resolution: Reserve adequate memoryOverhead and size offHeap inside container RAM budget.
+  - id: cnf:08
+    name: CNF-08 Dynamic Allocation Without Shuffle Persistence
+    description: Enabling dynamicAllocation without ESS or shuffleTracking causes FetchFailed.
+    spark_version: 3.5.x
+    left_config: cfg:dra_enabled
+    right_config: cfg:shuffle_service_enabled
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "shuffleTracking.enabled == true OR shuffle.service.enabled == true"
+    resolution: Enable spark.dynamicAllocation.shuffleTracking.enabled=true or external shuffle service.
+  - id: cnf:09
+    name: CNF-09 Kryo Max Buffer Exceeds 2048m Exclusive Bound
+    description: Kryo rejects spark.kryoserializer.buffer.max >= 2048m at startup.
+    spark_version: 3.5.x
+    left_config: cfg:kryo_buffer_max
+    right_config: cfg:serializer
+    conflict_type: HARD_ERROR
+    invariant_expr: "kryoserializer.buffer.max < 2048m"
+    resolution: Keep spark.kryoserializer.buffer.max at or below 2047m.
+  - id: cnf:10
+    name: CNF-10 Silent Arrow Fallback Masking
+    description: Leaving arrow.pyspark.fallback.enabled=true masks unsupported Arrow schemas silently.
+    spark_version: 3.5.x
+    left_config: cfg:arrow_pyspark_enabled
+    right_config: cfg:arrow_pyspark_fallback
+    conflict_type: SILENT_NOOP
+    invariant_expr: "monitor or disable fallback in staging"
+    resolution: Verify ArrowEvalPython in physical plans or disable fallback during validation.
+  - id: cnf:11
+    name: CNF-11 Excessive Bypass Merge Threshold File Descriptors
+    description: Raising bypassMergeThreshold far above 200 opens excessive simultaneous files.
+    spark_version: 3.5.x
+    left_config: cfg:bypass_merge_threshold
+    right_config: cfg:shuffle_partitions
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "bypassMergeThreshold <= 500"
+    resolution: Keep bypassMergeThreshold near 200 unless OS file descriptor limits are verified.
+  - id: cnf:12
+    name: CNF-12 Excessive Storage Fraction Starves Execution
+    description: Setting storageFraction >= 0.70 starves shuffle and sort execution memory.
+    spark_version: 3.5.x
+    left_config: cfg:memory_storage_fraction
+    right_config: cfg:memory_fraction
+    conflict_type: PERF_REGRESSION
+    invariant_expr: "memory.storageFraction <= 0.5"
+    resolution: Lower spark.memory.storageFraction to 0.30-0.50 for shuffle-heavy jobs.
+  - id: cnf:13
+    name: CNF-13 Disabled Cross Join Breaks Implicit Cross Queries
+    description: Setting crossJoin.enabled=false rejects queries lacking equijoin keys.
+    spark_version: 3.5.x
+    left_config: cfg:cross_join_enabled
+    right_config: cfg:auto_broadcast_threshold
+    conflict_type: RUNTIME_FAILURE
+    invariant_expr: "rewrite intentional lookups with explicit crossJoin()"
+    resolution: Use explicit crossJoin() for intentional small lookups or add equijoin predicates.
+  - id: cnf:14
+    name: CNF-14 Parquet MergeSchema Scan Slowdown
+    description: Enabling mergeSchema scans every Parquet footer sequentially on the driver.
+    spark_version: 3.5.x
+    left_config: cfg:parquet_merge_schema
+    right_config: cfg:files_max_part_bytes
+    conflict_type: PERF_REGRESSION
+    invariant_expr: "parquet.mergeSchema == false"
+    resolution: Keep spark.sql.parquet.mergeSchema=false and provide an explicit schema.
+  - id: cnf:15
+    name: CNF-15 Deprecated MinPartitionNum Policy Violation
+    description: minPartitionNum is deprecated in Spark 3.5 and prohibited in verified patches.
+    spark_version: 3.5.x
+    left_config: cfg:dep_min_part_num
+    right_config: cfg:aqe_min_part_size
+    conflict_type: DEPRECATED_KEY
+    invariant_expr: "minPartitionNum must not be set"
+    resolution: Replace with minPartitionSize and parallelismFirst.

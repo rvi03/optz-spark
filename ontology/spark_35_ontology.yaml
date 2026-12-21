@@ -1,0 +1,324 @@
+id: https://optz-spark.local/ontology/spark-3.5
+name: optz_spark_ontology_3_5
+title: Optz-Spark Apache Spark 3.5.x Domain Ontology
+version: 1.0.0
+license: https://www.apache.org/licenses/LICENSE-2.0
+description: >-
+  Static causal, configuration, dependency, conflict, and citation ontology
+  for deterministic diagnosis and verified tuning of Apache Spark 3.5.x.
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  optz: https://optz-spark.local/ontology/spark-3.5#
+  sh: http://www.w3.org/ns/shacl#
+
+default_prefix: optz
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  BottleneckFamily:
+    permissible_values:
+      BN-01: { description: "Data skew and AQE skew join failures" }
+      BN-02: { description: "Execution memory and disk spill" }
+      BN-03: { description: "Shuffle amplification and tiny partitions" }
+      BN-04: { description: "Broadcast join threshold, OOM, and timeout" }
+      BN-05: { description: "JVM GC pressure and memoryOverhead kills" }
+      BN-06: { description: "Small files and suboptimal partition sizing" }
+      BN-07: { description: "Catalyst optimizer and physical plan anti-patterns" }
+      BN-08: { description: "FetchFailed, executor loss, and driver bottlenecks" }
+      BN-09: { description: "Python UDF and serialization bottlenecks" }
+      BN-10: { description: "Caching misuse and unpersist leaks" }
+
+  SeverityLevel:
+    permissible_values:
+      CRITICAL: {}
+      HIGH: {}
+      MEDIUM: {}
+      LOW: {}
+
+  ConfigScope:
+    permissible_values:
+      STATIC: {}
+      RUNTIME: {}
+
+  ConfigStatus:
+    permissible_values:
+      ACTIVE: {}
+      NEW_3_5: {}
+      INTERNAL: {}
+      DEPRECATED: {}
+
+  ConflictType:
+    permissible_values:
+      HARD_ERROR: {}
+      RUNTIME_FAILURE: {}
+      SILENT_NOOP: {}
+      SILENT_OVERRIDE: {}
+      PERF_REGRESSION: {}
+      DEPRECATED_KEY: {}
+
+  RiskLevel:
+    permissible_values:
+      LOW: {}
+      MEDIUM: {}
+      HIGH: {}
+
+  UnitType:
+    permissible_values:
+      MS: {}
+      NS: {}
+      BYTES: {}
+      RATIO: {}
+      COUNT: {}
+      BOOLEAN: {}
+      SECONDS: {}
+      STRING: {}
+
+classes:
+  OntologyEntity:
+    abstract: true
+    attributes:
+      id:
+        identifier: true
+        required: true
+      name:
+        required: true
+      description:
+        required: true
+      spark_version:
+        required: true
+        pattern: '^3\.5(\.([0-9]+|x))?$'
+
+  SparkConfig:
+    is_a: OntologyEntity
+    description: Verified Apache Spark 3.5.x configuration property.
+    class_uri: optz:Ontology_SparkConfig
+    attributes:
+      config_key:
+        required: true
+        pattern: '^spark\.[a-zA-Z0-9._]+$'
+      default_value:
+        required: true
+      value_type:
+        required: true
+        range: UnitType
+      valid_range:
+        required: true
+      scope:
+        required: true
+        range: ConfigScope
+      status:
+        required: true
+        range: ConfigStatus
+      replacement_key:
+        required: false
+        range: SparkConfig
+      documented_in:
+        multivalued: true
+        required: true
+        range: DocSection
+
+  Metric:
+    is_a: OntologyEntity
+    description: Normalized Parquet or SparkPlanInfo metric field.
+    class_uri: optz:Ontology_Metric
+    attributes:
+      parquet_table:
+        required: true
+      column_name:
+        required: true
+      unit:
+        required: true
+        range: UnitType
+      raw_json_unit:
+        required: false
+      conversion_rule:
+        required: false
+
+  Symptom:
+    is_a: OntologyEntity
+    description: Observable event-log or detection-rule anomaly.
+    class_uri: optz:Ontology_Symptom
+    attributes:
+      detection_rule_id:
+        required: true
+        pattern: '^(DR|PH)-[0-9]{2}$'
+      default_severity:
+        required: true
+        range: SeverityLevel
+      measured_by:
+        multivalued: true
+        range: Metric
+      indicates_causes:
+        multivalued: true
+        required: true
+        range: RootCause
+
+  RootCause:
+    is_a: OntologyEntity
+    description: Underlying Spark 3.5.x internal execution cause.
+    class_uri: optz:Ontology_RootCause
+    attributes:
+      bottleneck_family:
+        required: true
+        range: BottleneckFamily
+      mechanism:
+        required: true
+      resolved_by:
+        multivalued: true
+        required: true
+        range: OptimizationAction
+      evidenced_by_errors:
+        multivalued: true
+        range: ErrorSignature
+      documented_in:
+        multivalued: true
+        required: true
+        range: DocSection
+
+  OptimizationAction:
+    is_a: OntologyEntity
+    description: Concrete config patch or PySpark/SQL code rewrite.
+    class_uri: optz:Ontology_OptimizationAction
+    attributes:
+      action_type:
+        required: true
+        description: CONFIG_PATCH or CODE_REWRITE or HYBRID.
+      priority_order:
+        required: true
+        range: integer
+      tunes_configs:
+        multivalued: true
+        range: SparkConfig
+      incurs_tradeoffs:
+        multivalued: true
+        range: Tradeoff
+      documented_in:
+        multivalued: true
+        required: true
+        range: DocSection
+
+  Tradeoff:
+    is_a: OntologyEntity
+    description: Secondary resource risk or correctness caveat of an action.
+    class_uri: optz:Ontology_Tradeoff
+    attributes:
+      risk_level:
+        required: true
+        range: RiskLevel
+      impacted_resource:
+        required: true
+      mitigation_note:
+        required: true
+
+  DocSection:
+    is_a: OntologyEntity
+    description: Exact anchor inside apache/spark branch-3.5 docs/*.md.
+    class_uri: optz:Ontology_DocSection
+    attributes:
+      doc_file:
+        required: true
+        pattern: '^docs/[a-z0-9\-]+\.md$'
+      section_anchor:
+        required: true
+      section_breadcrumb:
+        required: true
+      source_branch:
+        required: true
+        equals_string: branch-3.5
+
+  ErrorSignature:
+    is_a: OntologyEntity
+    description: Normalized exception or task failure regex signature.
+    class_uri: optz:Ontology_ErrorSignature
+    attributes:
+      regex_pattern:
+        required: true
+      source_event:
+        required: true
+      indicates_cause:
+        required: true
+        range: RootCause
+
+  ConfigDependencyRule:
+    is_a: OntologyEntity
+    description: Reified DEPENDS_ON edge between Spark configs.
+    class_uri: optz:Ontology_ConfigDependencyRule
+    attributes:
+      source_config:
+        required: true
+        range: SparkConfig
+      depends_on_config:
+        required: true
+        range: SparkConfig
+      condition_expr:
+        required: true
+      violation_effect:
+        required: true
+
+  ConfigConflictRule:
+    is_a: OntologyEntity
+    description: Reified CONFLICTS_WITH edge between Spark configs.
+    class_uri: optz:Ontology_ConfigConflictRule
+    attributes:
+      left_config:
+        required: true
+        range: SparkConfig
+      right_config:
+        required: true
+        range: SparkConfig
+      conflict_type:
+        required: true
+        range: ConflictType
+      invariant_expr:
+        required: true
+      resolution:
+        required: true
+
+  SparkOntologyDataset:
+    tree_root: true
+    description: Container for a complete Apache Spark 3.5.x ontology graph.
+    attributes:
+      doc_sections:
+        multivalued: true
+        inlined_as_list: true
+        range: DocSection
+      metrics:
+        multivalued: true
+        inlined_as_list: true
+        range: Metric
+      configs:
+        multivalued: true
+        inlined_as_list: true
+        range: SparkConfig
+      tradeoffs:
+        multivalued: true
+        inlined_as_list: true
+        range: Tradeoff
+      actions:
+        multivalued: true
+        inlined_as_list: true
+        range: OptimizationAction
+      error_signatures:
+        multivalued: true
+        inlined_as_list: true
+        range: ErrorSignature
+      root_causes:
+        multivalued: true
+        inlined_as_list: true
+        range: RootCause
+      symptoms:
+        multivalued: true
+        inlined_as_list: true
+        range: Symptom
+      dependency_rules:
+        multivalued: true
+        inlined_as_list: true
+        range: ConfigDependencyRule
+      conflict_rules:
+        multivalued: true
+        inlined_as_list: true
+        range: ConfigConflictRule

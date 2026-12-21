@@ -1,0 +1,91 @@
+@prefix optz: <https://optz-spark.local/ontology/spark-3.5#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Gate 1: Deprecated SparkConfig MUST specify a replacement_key.
+optz:DeprecatedConfigRequiresReplacementShape
+    a sh:NodeShape ;
+    sh:targetClass optz:Ontology_SparkConfig ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Deprecated SparkConfig must populate replacement_key." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "optz" ;
+                sh:namespace "https://optz-spark.local/ontology/spark-3.5#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this optz:status "DEPRECATED" .
+                FILTER NOT EXISTS { $this optz:replacement_key ?rep . }
+            }
+        """ ;
+    ] .
+
+# Gate 2: OptimizationAction MUST NOT tune any DEPRECATED SparkConfig.
+optz:ActionNoDeprecatedConfigShape
+    a sh:NodeShape ;
+    sh:targetClass optz:Ontology_OptimizationAction ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "OptimizationAction must not reference a DEPRECATED SparkConfig." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "optz" ;
+                sh:namespace "https://optz-spark.local/ontology/spark-3.5#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this ?cfg
+            WHERE {
+                $this optz:tunes_configs ?cfg .
+                ?cfg optz:status "DEPRECATED" .
+            }
+        """ ;
+    ] .
+
+# Gate 3: Every SparkConfig MUST link to at least one branch-3.5 DocSection.
+optz:SparkConfigDocSectionBranchShape
+    a sh:NodeShape ;
+    sh:targetClass optz:Ontology_SparkConfig ;
+    sh:property [
+        sh:path optz:documented_in ;
+        sh:minCount 1 ;
+        sh:message "SparkConfig must reference at least one DocSection." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "SparkConfig documented_in target must have source_branch branch-3.5." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "optz" ;
+                sh:namespace "https://optz-spark.local/ontology/spark-3.5#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this ?doc
+            WHERE {
+                $this optz:documented_in ?doc .
+                FILTER NOT EXISTS { ?doc optz:source_branch "branch-3.5" . }
+            }
+        """ ;
+    ] .
+
+# Gate 4: Every ConfigConflictRule MUST have non-empty resolution and invariant_expr.
+optz:ConflictRuleCompletenessShape
+    a sh:NodeShape ;
+    sh:targetClass optz:Ontology_ConfigConflictRule ;
+    sh:property [
+        sh:path optz:resolution ;
+        sh:minCount 1 ;
+        sh:minLength 5 ;
+        sh:message "ConfigConflictRule must define a non-empty resolution." ;
+    ] ;
+    sh:property [
+        sh:path optz:invariant_expr ;
+        sh:minCount 1 ;
+        sh:minLength 3 ;
+        sh:message "ConfigConflictRule must define a non-empty invariant_expr." ;
+    ] .
