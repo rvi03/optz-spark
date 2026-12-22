@@ -447,8 +447,7 @@ export function RunComparisonPanel({
                     value={data.patched_run?.run_id ?? ''}
                     onChange={(e) => {
                       const nextAfter = e.target.value;
-                      const primary =
-                        data.baseline_run?.run_id ?? data.run_id;
+                      const primary = data.baseline_run?.run_id ?? data.run_id;
                       if (!nextAfter) {
                         onChangePair(primary, null);
                         return;
@@ -460,9 +459,7 @@ export function RunComparisonPanel({
                     }}
                     className="bg-[var(--bg)] border border-[var(--accent-border)] rounded-[5px] px-2 py-1 text-[var(--accent)] cursor-pointer"
                   >
-                    {!data.patched_run && (
-                      <option value="">Not run yet</option>
-                    )}
+                    {!data.patched_run && <option value="">Not run yet</option>}
                     {readyRuns.map((r) => (
                       <option key={r.run_id} value={r.run_id}>
                         {r.run_id} (

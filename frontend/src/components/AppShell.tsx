@@ -226,10 +226,7 @@ export function AppShell({
     setSidebarCollapsed((prev) => {
       const next = !prev;
       try {
-        window.localStorage.setItem(
-          'optz_sidebar_collapsed',
-          next ? '1' : '0'
-        );
+        window.localStorage.setItem('optz_sidebar_collapsed', next ? '1' : '0');
       } catch {
         // Ignore storage write errors.
       }
@@ -326,7 +323,9 @@ export function AppShell({
             title={collapsed ? item.label : undefined}
             data-testid={`nav-${item.label.toLowerCase()}`}
             className={`group relative flex items-center ${
-              collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-1.5 2xl:py-2'
+              collapsed
+                ? 'justify-center px-0 py-2'
+                : 'gap-2.5 px-2.5 py-1.5 2xl:py-2'
             } rounded-[6px] text-[13px] 2xl:text-[13.5px] transition-colors ${
               isActive
                 ? 'bg-[var(--accent-soft)] text-[var(--ink)] font-medium'

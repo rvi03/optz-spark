@@ -401,9 +401,7 @@ export function OverviewEvalPanel({
                     {item.job_id}
                   </td>
                   <td className="py-3.5 px-4 mono text-[11.5px] text-[var(--accent)]">
-                    {item.expected_detection_rules
-                      .map(getRuleLabel)
-                      .join(', ')}
+                    {item.expected_detection_rules.map(getRuleLabel).join(', ')}
                   </td>
                   <td className="py-3.5 px-4">
                     <div className="flex flex-wrap gap-1">

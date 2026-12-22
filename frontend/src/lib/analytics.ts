@@ -125,7 +125,10 @@ export function getRuleLabel(ruleId: string): string {
  */
 export function stripInternalCodes(text: string): string {
   return text
-    .replace(/\s*[\[(]\s*(?:(?:BN|DR|RN)[-_]?\d{1,3}(?:\s*[/,;]\s*)?)+\s*[\])]/gi, '')
+    .replace(
+      /\s*[\[(]\s*(?:(?:BN|DR|RN)[-_]?\d{1,3}(?:\s*[/,;]\s*)?)+\s*[\])]/gi,
+      ''
+    )
     .replace(/\b(?:BN|DR|RN)[-_]?\d{1,3}\b/gi, '')
     .replace(/[ \t]{2,}/g, ' ')
     .replace(/ +([,.;:!?])/g, '$1')

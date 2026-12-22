@@ -78,7 +78,8 @@ function buildAllMetricBars(data: RunComparisonResponse): MetricBarItem[] {
     if (Math.abs(pct) < 0.5) {
       return { text: '0%', improved: null };
     }
-    const rounded = Math.abs(pct) >= 10 ? Math.round(pct) : Number(pct.toFixed(1));
+    const rounded =
+      Math.abs(pct) >= 10 ? Math.round(pct) : Number(pct.toFixed(1));
     return {
       text: `${rounded > 0 ? '+' : ''}${rounded}%`,
       improved: lowerIsBetter ? pct < 0 : pct > 0,
@@ -111,7 +112,11 @@ function buildAllMetricBars(data: RunComparisonResponse): MetricBarItem[] {
   };
 
   const [durB, durA] = scalePair(m.baseline_duration_ms, m.patched_duration_ms);
-  const durDelta = pctChange(m.baseline_duration_ms, m.patched_duration_ms, true);
+  const durDelta = pctChange(
+    m.baseline_duration_ms,
+    m.patched_duration_ms,
+    true
+  );
 
   const [shufB, shufA] = scalePair(
     m.baseline_shuffle_write_bytes,
@@ -494,7 +499,14 @@ export function RunComparisonChart({
       resizeObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
     };
-  }, [mode, items, hasBefore, hasAfter, data.baseline_run?.run_id, data.patched_run?.run_id]);
+  }, [
+    mode,
+    items,
+    hasBefore,
+    hasAfter,
+    data.baseline_run?.run_id,
+    data.patched_run?.run_id,
+  ]);
 
   useEffect(() => {
     return () => {

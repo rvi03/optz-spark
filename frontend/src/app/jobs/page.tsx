@@ -351,7 +351,9 @@ function JobsPageContent(): ReactElement {
                         <ArrowUpDown className="w-3 h-3 opacity-60" />
                       </button>
                     </th>
-                    <th className="py-2.5 px-2.5 2xl:px-3 font-medium">Status</th>
+                    <th className="py-2.5 px-2.5 2xl:px-3 font-medium">
+                      Status
+                    </th>
                     <th className="py-2.5 px-2.5 2xl:px-3 font-medium">
                       <button
                         type="button"
@@ -382,7 +384,9 @@ function JobsPageContent(): ReactElement {
                         <ArrowUpDown className="w-3 h-3 opacity-60" />
                       </button>
                     </th>
-                    <th className="py-2.5 px-2.5 2xl:px-3 font-medium hidden xl:table-cell">CPU / GC</th>
+                    <th className="py-2.5 px-2.5 2xl:px-3 font-medium hidden xl:table-cell">
+                      CPU / GC
+                    </th>
                     <th className="py-2.5 px-2.5 2xl:px-3 font-medium">
                       <button
                         type="button"

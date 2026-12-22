@@ -556,9 +556,7 @@ export default function HomePage(): ReactElement {
                 >
                   <span
                     className={`w-[7px] h-[7px] rounded-full ${
-                      svc.healthy
-                        ? 'bg-[var(--accent)]'
-                        : 'bg-[var(--warn)]'
+                      svc.healthy ? 'bg-[var(--accent)]' : 'bg-[var(--warn)]'
                     }`}
                     aria-hidden="true"
                   />

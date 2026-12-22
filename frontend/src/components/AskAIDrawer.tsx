@@ -19,11 +19,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import {
-  clearAskAIHistory,
-  fetchAskAIHistory,
-  postAskAI,
-} from '@/lib/api';
+import { clearAskAIHistory, fetchAskAIHistory, postAskAI } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import type {
   AskAIResponse,
@@ -454,10 +450,7 @@ export function AskAIDrawer({
       aria-label="Ask AI Spark 3.5 Assistant"
       data-testid="ask-ai-drawer"
     >
-      <div
-        className="fixed inset-0 bg-[var(--overlay)]"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-[var(--overlay)]" onClick={onClose} />
 
       <aside className="relative z-10 w-full max-w-[490px] 2xl:max-w-[560px] h-full bg-[var(--surface)] border-l border-[var(--border)] flex flex-col">
         <div className="px-6 py-5 border-b border-[var(--border)] flex items-center justify-between gap-4">

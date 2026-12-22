@@ -42,10 +42,7 @@ export function CitationDrawer({
       aria-label="Spark 3.5 Documentation Citation"
       data-testid="citation-drawer"
     >
-      <div
-        className="fixed inset-0 bg-[var(--overlay)]"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-[var(--overlay)]" onClick={onClose} />
       <aside className="relative z-10 w-full max-w-[480px] h-full bg-[var(--surface)] border-l border-[var(--border)] flex flex-col">
         <div className="px-6 py-5 border-b border-[var(--border)] flex items-center justify-between gap-4">
           <div>
