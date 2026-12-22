@@ -52,7 +52,7 @@ are available in the console under `/architecture`.
 | Multi-Agent Diagnosis | LangGraph `StateGraph`, `PostgresSaver`, LiteLLM | Synthesizes root causes, config diffs, and code rewrites verified by deterministic and LLM Critic layers |
 | Guarded Ask AI | `6` input shields, query rewriter, CRAG, `4` output shields | Answers run, job, or fleet questions while refusing off-topic, mutating, abusive, or injected prompts at `$0` |
 | Read-Only FastMCP | `4` FastMCP servers (`telemetry`, `ontology`, `memory`, `spark-docs`) | Exposes typed, strictly read-only tool contracts for internal agents and external MCP clients |
-| Evaluation Suite | Pydantic Evals, OpenTelemetry (`8` cases, `7` gates, `127` checks) | Verifies root-cause F1, SHACL compliance, citation grounding, injection resistance, and cost SLAs in CI |
+| Evaluation Suite | Pydantic Evals, OpenTelemetry (`26` cases, `8` domains, `128` checks) | Verifies root-cause F1, SHACL compliance, citation grounding, real MCP/write-interception probes, and cost SLAs in CI |
 
 ## Workloads
 
@@ -67,6 +67,17 @@ production bottlenecks with paired baseline and patched configurations:
 | `job-small-files` | Healthcare insurance claims | `DR-10`, `DR-04` | `maxPartitionBytes` / `openCostInBytes` bin-packing and AQE coalesce |
 | `job-python-udf` | Travel booking dynamic pricing | `DR-12` | Arrow-optimized Python UDFs and Kryo serialization |
 | `job-cache-pressure` | Retail omnichannel inventory | `DR-13`, `DR-03` | Reduced `storageFraction`, Kryo serializer, serialized caching |
+
+### Reproducible Benchmarks
+
+Run baseline-vs-patched benchmarks across all six workloads and regenerate
+[data/benchmarks/BENCHMARKS.md](data/benchmarks/BENCHMARKS.md) and
+[data/benchmarks/latest_benchmarks.json](data/benchmarks/latest_benchmarks.json):
+
+```bash
+make benchmark          # Auto mode (live Docker Spark if running, else DuckDB Parquet replay)
+make benchmark-live     # Force live baseline + patched runs on Docker Spark 3.5
+```
 
 ## Getting Started
 
@@ -119,7 +130,8 @@ All CI gates run at `$0.00` LLM cost in mock mode (defined in
 make lint               # Ruff lint and format checks
 make typecheck          # Strict mypy static type checking
 make test-unit          # Unit and contract test suite
-make eval               # 8-domain, 127-check Golden Spark 3.5 CI eval gate
+make eval               # 8-domain, 26-case, 128-check Golden Spark 3.5 CI eval gate
+make benchmark          # Reproducible baseline-vs-patched workload benchmark report
 make frontend-lint      # ESLint (--max-warnings=0)
 make frontend-typecheck # TypeScript strict typecheck (tsc --noEmit)
 make frontend-build     # Static Next.js production export

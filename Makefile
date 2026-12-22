@@ -1,6 +1,7 @@
 .PHONY: install up down ps health lint format typecheck test test-unit \
 	test-integration ontology-validate ontology-load rag-ingest spark-run-all \
-	api worker local public stop eval eval-live mcp-telemetry mcp-ontology \
+	api worker local public stop eval eval-live benchmark benchmark-live \
+	mcp-telemetry mcp-ontology \
 	mcp-memory mcp-docs frontend-install frontend-dev frontend-lint \
 	frontend-typecheck frontend-build
 
@@ -75,6 +76,12 @@ eval:
 
 eval-live:
 	$(UV) run python evals/run_evals.py --mode live --live-stores
+
+benchmark:
+	$(UV) run python scripts/benchmark_workloads.py --mode auto
+
+benchmark-live:
+	$(UV) run python scripts/benchmark_workloads.py --mode live
 
 mcp-telemetry:
 	$(UV) run python -m optz_spark.mcp.telemetry_mcp

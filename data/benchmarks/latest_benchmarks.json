@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-12-22T16:29:11.250093+00:00",
+  "spark_version": "3.5",
+  "execution_mode": "replay",
+  "summary": {
+    "total_workloads": 6,
+    "measured_pairs": 2,
+    "baseline_only": 4,
+    "mean_measured_speedup_ratio": 1.287,
+    "all_patched_configs_shacl_valid": true
+  },
+  "workloads": [
+    {
+      "job_id": "job-skew-issue",
+      "title": "Data Skew Join",
+      "domain": "E-commerce marketplace settlement",
+      "status": "measured_pair",
+      "baseline": {
+        "app_id": "app-20261220112607-0013",
+        "duration_ms": 12183.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 10072441,
+        "shuffle_write_bytes": 10072441,
+        "shuffle_total_bytes": 20144882,
+        "triggered_rules": [
+          "DR-01",
+          "DR-06",
+          "DR-04"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220112607-0013"
+      },
+      "patched": {
+        "app_id": "app-20261220132637-0021",
+        "duration_ms": 10120.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 7030494,
+        "shuffle_write_bytes": 7030494,
+        "shuffle_total_bytes": 14060988,
+        "triggered_rules": [],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220132637-0021"
+      },
+      "speedup_ratio": 1.204,
+      "spill_reduction_bytes": 0,
+      "shuffle_reduction_bytes": 6083894,
+      "patched_shacl_violations": 0
+    },
+    {
+      "job_id": "job-memory-spill",
+      "title": "Memory & Disk Spill",
+      "domain": "Retail banking transaction risk",
+      "status": "measured_pair",
+      "baseline": {
+        "app_id": "app-20261220131232-0015",
+        "duration_ms": 15473.0,
+        "disk_spill_bytes": 198668990,
+        "shuffle_read_bytes": 134198869,
+        "shuffle_write_bytes": 134198869,
+        "shuffle_total_bytes": 268397738,
+        "triggered_rules": [
+          "DR-02",
+          "DR-14"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220131232-0015"
+      },
+      "patched": {
+        "app_id": "app-20261221052949-0022",
+        "duration_ms": 11294.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 1111466,
+        "shuffle_write_bytes": 1111466,
+        "shuffle_total_bytes": 2222932,
+        "triggered_rules": [],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261221052949-0022"
+      },
+      "speedup_ratio": 1.37,
+      "spill_reduction_bytes": 198668990,
+      "shuffle_reduction_bytes": 266174806,
+      "patched_shacl_violations": 0
+    },
+    {
+      "job_id": "job-missed-broadcast",
+      "title": "Missed Broadcast Join",
+      "domain": "Global freight and logistics",
+      "status": "baseline_only",
+      "baseline": {
+        "app_id": "app-20261220131750-0017",
+        "duration_ms": 10370.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 9102201,
+        "shuffle_write_bytes": 9102201,
+        "shuffle_total_bytes": 18204402,
+        "triggered_rules": [
+          "DR-03"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220131750-0017"
+      },
+      "patched": null,
+      "speedup_ratio": null,
+      "spill_reduction_bytes": null,
+      "shuffle_reduction_bytes": null,
+      "patched_shacl_violations": 0
+    },
+    {
+      "job_id": "job-small-files",
+      "title": "Small Files & Partition Bloat",
+      "domain": "Healthcare insurance claims",
+      "status": "baseline_only",
+      "baseline": {
+        "app_id": "app-20261220131939-0018",
+        "duration_ms": 14035.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 3349317,
+        "shuffle_write_bytes": 3349317,
+        "shuffle_total_bytes": 6698634,
+        "triggered_rules": [
+          "DR-04",
+          "DR-10"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220131939-0018"
+      },
+      "patched": null,
+      "speedup_ratio": null,
+      "spill_reduction_bytes": null,
+      "shuffle_reduction_bytes": null,
+      "patched_shacl_violations": 0
+    },
+    {
+      "job_id": "job-python-udf",
+      "title": "Slow Python UDF",
+      "domain": "Travel booking dynamic pricing",
+      "status": "baseline_only",
+      "baseline": {
+        "app_id": "app-20261220132025-0019",
+        "duration_ms": 12350.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 1672,
+        "shuffle_write_bytes": 1672,
+        "shuffle_total_bytes": 3344,
+        "triggered_rules": [
+          "DR-12"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220132025-0019"
+      },
+      "patched": null,
+      "speedup_ratio": null,
+      "spill_reduction_bytes": null,
+      "shuffle_reduction_bytes": null,
+      "patched_shacl_violations": 0
+    },
+    {
+      "job_id": "job-cache-pressure",
+      "title": "Cache Pressure & Shuffle",
+      "domain": "Retail omnichannel inventory",
+      "status": "baseline_only",
+      "baseline": {
+        "app_id": "app-20261220132107-0020",
+        "duration_ms": 14373.0,
+        "disk_spill_bytes": 0,
+        "shuffle_read_bytes": 20060456,
+        "shuffle_write_bytes": 20060456,
+        "shuffle_total_bytes": 40120912,
+        "triggered_rules": [
+          "DR-04",
+          "DR-03",
+          "DR-10"
+        ],
+        "source": "duckdb_replay:data/parquet/app_id=app-20261220132107-0020"
+      },
+      "patched": null,
+      "speedup_ratio": null,
+      "spill_reduction_bytes": null,
+      "shuffle_reduction_bytes": null,
+      "patched_shacl_violations": 0
+    }
+  ]
+}
