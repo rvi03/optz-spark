@@ -99,6 +99,10 @@ def deterministic_gate_node(
         for finding in report.findings:
             blocked.extend(detect_prompt_injections(finding.summary))
             blocked.extend(detect_prompt_injections(finding.title))
+        for stage in report.top_stages:
+            blocked.extend(detect_prompt_injections(stage.stage_name))
+        for heuristic in report.plan_heuristics:
+            blocked.extend(detect_prompt_injections(heuristic.node_summary))
 
         baseline_val = ontology_validate_configs(report.spark_configs)
         baseline_violations = list(baseline_val.get("violations", []))

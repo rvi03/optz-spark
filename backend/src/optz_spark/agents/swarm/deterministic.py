@@ -54,50 +54,134 @@ def remediate_baseline_violations(
     baseline_violations: list[ConfigViolation],
     baseline_configs: dict[str, str],
 ) -> None:
-    """Add deterministic config fixes for baseline deprecated/dependency rules.
+    """Add deterministic config fixes for baseline ontology violations.
 
     Args:
         config_changes_map: Mutable map of proposed Spark config changes.
         baseline_violations: SHACL/ontology violations found on baseline config.
         baseline_configs: Active Spark configs from the TelemetryReport.
     """
+
+    def _add(
+        key: str,
+        value: str,
+        rationale: str,
+        anchor: str,
+        scope: ConfigScope = ConfigScope.RUNTIME,
+        current_override: str | None = None,
+    ) -> None:
+        if key not in config_changes_map:
+            config_changes_map[key] = ConfigChange(
+                config_key=key,
+                current_value=(
+                    current_override
+                    if current_override is not None
+                    else baseline_configs.get(key)
+                ),
+                recommended_value=value,
+                scope=scope,
+                rationale=rationale,
+                doc_anchor=anchor,
+            )
+
+    aqe_anchor = "docs/sql-performance-tuning.md#adaptive-query-execution"
     for viol in baseline_violations:
         if (
             viol.violation_type == "DEPRECATED_KEY"
             and len(viol.config_keys) >= 2
         ):
             old_key, rep_key = viol.config_keys[0], viol.config_keys[1]
-            if rep_key not in config_changes_map:
-                config_changes_map[rep_key] = ConfigChange(
-                    config_key=rep_key,
-                    current_value=baseline_configs.get(old_key),
-                    recommended_value="4m" if "Size" in rep_key else "true",
-                    scope=ConfigScope.RUNTIME,
-                    rationale=(
-                        f"Replace deprecated Spark key '{old_key}' with "
-                        f"Spark 3.5 key '{rep_key}'."
-                    ),
-                    doc_anchor=(
-                        "docs/sql-performance-tuning.md#"
-                        "coalescing-post-shuffle-partitions"
-                    ),
-                )
-        if viol.violation_type == "DEPENDS_ON" and viol.config_keys:
+            rep_val = "4m" if "Size" in rep_key else "true"
+            _add(
+                rep_key,
+                rep_val,
+                f"Replace deprecated Spark key '{old_key}' with "
+                f"Spark 3.5 key '{rep_key}'.",
+                "docs/sql-performance-tuning.md#"
+                "coalescing-post-shuffle-partitions",
+                current_override=baseline_configs.get(old_key),
+            )
+        elif viol.violation_type == "DEPENDS_ON" and viol.config_keys:
             dep_key = viol.config_keys[-1]
-            if dep_key not in config_changes_map:
-                config_changes_map[dep_key] = ConfigChange(
-                    config_key=dep_key,
-                    current_value=baseline_configs.get(dep_key),
-                    recommended_value="true",
-                    scope=ConfigScope.RUNTIME,
-                    rationale=(
-                        f"Enable prerequisite '{dep_key}' required by "
-                        "Spark 3.5 ontology DEPENDS_ON invariant."
-                    ),
-                    doc_anchor=(
-                        "docs/sql-performance-tuning.md#"
-                        "adaptive-query-execution"
-                    ),
+            _add(
+                dep_key,
+                "true",
+                f"Enable prerequisite '{dep_key}' required by Spark 3.5 "
+                "ontology DEPENDS_ON invariant.",
+                aqe_anchor,
+            )
+            if dep_key.startswith("spark.sql.adaptive.") and dep_key != (
+                "spark.sql.adaptive.enabled"
+            ):
+                _add(
+                    "spark.sql.adaptive.enabled",
+                    "true",
+                    "Enable root AQE toggle required by adaptive sub-configs.",
+                    aqe_anchor,
+                )
+        elif viol.violation_type == "CONFLICTS_WITH":
+            if viol.rule_id == "CNF-01":
+                _add(
+                    "spark.executor.heartbeatInterval",
+                    "10s",
+                    "Set heartbeatInterval strictly below network.timeout.",
+                    "docs/configuration.md#networking",
+                    scope=ConfigScope.STATIC,
+                )
+                _add(
+                    "spark.network.timeout",
+                    "120s",
+                    "Set network.timeout >= 3x heartbeatInterval.",
+                    "docs/configuration.md#networking",
+                    scope=ConfigScope.STATIC,
+                )
+            elif viol.rule_id == "CNF-02":
+                _add(
+                    "spark.sql.adaptive.skewJoin."
+                    "skewedPartitionThresholdInBytes",
+                    "64m",
+                    "Ensure skew threshold exceeds advisory partition size.",
+                    "docs/sql-performance-tuning.md#optimizing-skew-join",
+                )
+            elif viol.rule_id == "CNF-04" and viol.config_keys:
+                _add(
+                    viol.config_keys[0],
+                    "67108864",
+                    "Cap broadcast threshold well below the 8 GB hard limit.",
+                    "docs/sql-performance-tuning.md#"
+                    "converting-sort-merge-join-to-broadcast-join",
+                )
+            elif viol.rule_id == "CNF-05":
+                _add(
+                    "spark.sql.autoBroadcastJoinThreshold",
+                    "67108864",
+                    "Align static broadcast threshold with adaptive threshold.",
+                    "docs/sql-performance-tuning.md#"
+                    "converting-sort-merge-join-to-broadcast-join",
+                )
+            elif viol.rule_id == "CNF-06":
+                _add(
+                    "spark.driver.maxResultSize",
+                    "2g",
+                    "Replace unbounded driver.maxResultSize=0 with 2g cap.",
+                    "docs/configuration.md#application-properties",
+                    scope=ConfigScope.STATIC,
+                )
+            elif viol.rule_id == "CNF-08":
+                _add(
+                    "spark.dynamicAllocation.shuffleTracking.enabled",
+                    "true",
+                    "Enable shuffle tracking for dynamic allocation safety.",
+                    "docs/configuration.md#dynamic-allocation",
+                    scope=ConfigScope.STATIC,
+                )
+            elif viol.rule_id == "CNF-09":
+                _add(
+                    "spark.kryoserializer.buffer.max",
+                    "1024m",
+                    "Keep Kryo max buffer strictly below the 2048m hard cap.",
+                    "docs/configuration.md#compression-and-serialization",
+                    scope=ConfigScope.STATIC,
                 )
 
 

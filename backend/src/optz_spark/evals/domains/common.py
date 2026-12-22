@@ -46,6 +46,7 @@ class GoldenCase:
     event_log_fixture: str | None = None
     expect_zero_findings: bool = False
     expect_code_rewrite: bool = False
+    extra_spark_configs: tuple[tuple[str, str], ...] = ()
 
 
 CaseTriple = tuple[GoldenCase, TelemetryReport, SwarmExecutionResult]
@@ -94,6 +95,10 @@ def load_golden_dataset(golden_path: Path) -> list[GoldenCase]:
                     obj.get("expect_zero_findings", False)
                 ),
                 expect_code_rewrite=bool(obj.get("expect_code_rewrite", False)),
+                extra_spark_configs=tuple(
+                    (str(k), str(v))
+                    for k, v in (obj.get("extra_spark_configs") or {}).items()
+                ),
             )
         )
     return cases
@@ -164,6 +169,8 @@ def synthetic_report_for_case(case: GoldenCase) -> TelemetryReport:
             "spark.sql.adaptive.coalescePartitions.minPartitionNum": "10",
             "spark.sql.adaptive.shuffle.targetPostShuffleInputSize": "64m",
         }
+    if case.extra_spark_configs:
+        configs.update(dict(case.extra_spark_configs))
 
     has_skew = "DR-01" in case.expected_detection_rules
     has_spill = "DR-02" in case.expected_detection_rules

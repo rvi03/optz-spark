@@ -348,6 +348,48 @@ RULE_PATCH_TEMPLATES: dict[str, RulePatchTemplate] = {
         speedup_min=2.0,
         speedup_max=4.5,
     ),
+    "DR-05": RulePatchTemplate(
+        rule_id="DR-05",
+        bottleneck_id=BottleneckFamily.BN_03,
+        configs=(
+            ConfigChange(
+                config_key="spark.reducer.maxSizeInFlight",
+                recommended_value="96m",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Increase shuffle fetch buffer size to reduce remote "
+                    "network round trips during heavy shuffle reads."
+                ),
+                doc_anchor="docs/configuration.md#shuffle-behavior",
+            ),
+            ConfigChange(
+                config_key="spark.sql.adaptive.enabled",
+                recommended_value="true",
+                scope=ConfigScope.RUNTIME,
+                rationale="Enable AQE to coalesce fragmented shuffle blocks.",
+                doc_anchor=(
+                    "docs/sql-performance-tuning.md#adaptive-query-execution"
+                ),
+            ),
+        ),
+        code_rewrites=(
+            "Pre-aggregate or filter rows before wide shuffle exchanges to "
+            "cut remote shuffle network volume.",
+        ),
+        tradeoffs=(
+            TradeoffNotice(
+                risk_level="LOW",
+                impacted_resource="Executor off-heap / fetch buffer memory",
+                mitigation_note=(
+                    "Keep reducer.maxSizeInFlight <= 96m on small executors "
+                    "to avoid Netty direct memory pressure."
+                ),
+            ),
+        ),
+        doc_anchors=("docs/configuration.md#shuffle-behavior",),
+        speedup_min=1.4,
+        speedup_max=2.4,
+    ),
     "DR-06": RulePatchTemplate(
         rule_id="DR-06",
         bottleneck_id=BottleneckFamily.BN_04,
@@ -427,6 +469,55 @@ RULE_PATCH_TEMPLATES: dict[str, RulePatchTemplate] = {
         speedup_min=2.0,
         speedup_max=3.2,
     ),
+    "DR-07": RulePatchTemplate(
+        rule_id="DR-07",
+        bottleneck_id=BottleneckFamily.BN_04,
+        configs=(
+            ConfigChange(
+                config_key="spark.sql.autoBroadcastJoinThreshold",
+                recommended_value="10485760",
+                scope=ConfigScope.RUNTIME,
+                rationale=(
+                    "Lower broadcast join threshold to prevent oversized "
+                    "tables from exceeding the 8 GB cap or timing out."
+                ),
+                doc_anchor=(
+                    "docs/sql-performance-tuning.md#"
+                    "converting-sort-merge-join-to-broadcast-join"
+                ),
+            ),
+            ConfigChange(
+                config_key="spark.sql.broadcastTimeout",
+                recommended_value="600",
+                scope=ConfigScope.RUNTIME,
+                rationale=(
+                    "Raise broadcast timeout to 600s for legitimately large "
+                    "build-side subqueries."
+                ),
+                doc_anchor="docs/sql-performance-tuning.md#other-configuration-options",
+            ),
+        ),
+        code_rewrites=(
+            "Remove explicit broadcast() hints on large tables and allow "
+            "SortMergeJoin with AQE skew handling.",
+        ),
+        tradeoffs=(
+            TradeoffNotice(
+                risk_level="LOW",
+                impacted_resource="Shuffle I/O",
+                mitigation_note=(
+                    "Falling back to SortMergeJoin adds a shuffle stage while "
+                    "eliminating driver broadcast OOM failures."
+                ),
+            ),
+        ),
+        doc_anchors=(
+            "docs/sql-performance-tuning.md#"
+            "converting-sort-merge-join-to-broadcast-join",
+        ),
+        speedup_min=1.3,
+        speedup_max=2.2,
+    ),
     "DR-08": RulePatchTemplate(
         rule_id="DR-08",
         bottleneck_id=BottleneckFamily.BN_05,
@@ -470,6 +561,49 @@ RULE_PATCH_TEMPLATES: dict[str, RulePatchTemplate] = {
         speedup_min=1.4,
         speedup_max=2.5,
     ),
+    "DR-09": RulePatchTemplate(
+        rule_id="DR-09",
+        bottleneck_id=BottleneckFamily.BN_05,
+        configs=(
+            ConfigChange(
+                config_key="spark.executor.memoryOverhead",
+                recommended_value="1024m",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Increase off-heap container memory overhead to prevent "
+                    "cgroup exit-137 OOMKills."
+                ),
+                doc_anchor="docs/configuration.md#application-properties",
+            ),
+            ConfigChange(
+                config_key="spark.memory.fraction",
+                recommended_value="0.60",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Keep unified memory pool balanced so JVM heap reserves "
+                    "headroom for user structures."
+                ),
+                doc_anchor="docs/configuration.md#memory-management",
+            ),
+        ),
+        code_rewrites=(
+            "Avoid holding large Python/JVM collections in UDF closures or "
+            "mapPartitions iterators.",
+        ),
+        tradeoffs=(
+            TradeoffNotice(
+                risk_level="MEDIUM",
+                impacted_resource="Cluster container memory",
+                mitigation_note=(
+                    "Higher memoryOverhead increases per-executor container "
+                    "footprint to eliminate repeated OOM kills."
+                ),
+            ),
+        ),
+        doc_anchors=("docs/configuration.md#application-properties",),
+        speedup_min=1.5,
+        speedup_max=3.0,
+    ),
     "DR-10": RulePatchTemplate(
         rule_id="DR-10",
         bottleneck_id=BottleneckFamily.BN_06,
@@ -512,6 +646,49 @@ RULE_PATCH_TEMPLATES: dict[str, RulePatchTemplate] = {
         doc_anchors=("docs/sql-data-sources-parquet.md",),
         speedup_min=2.2,
         speedup_max=5.0,
+    ),
+    "DR-11": RulePatchTemplate(
+        rule_id="DR-11",
+        bottleneck_id=BottleneckFamily.BN_08,
+        configs=(
+            ConfigChange(
+                config_key="spark.dynamicAllocation.shuffleTracking.enabled",
+                recommended_value="true",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Enable shuffle tracking so executors holding active "
+                    "shuffle files are not reclaimed mid-stage."
+                ),
+                doc_anchor="docs/configuration.md#dynamic-allocation",
+            ),
+            ConfigChange(
+                config_key="spark.network.timeout",
+                recommended_value="300s",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Give busy block managers sufficient RPC timeout before "
+                    "triggering FetchFailed stage retry cascades."
+                ),
+                doc_anchor="docs/configuration.md#networking",
+            ),
+        ),
+        code_rewrites=(
+            "Checkpoint long shuffle lineages when upstream executors are "
+            "preemptible or memory-pressured.",
+        ),
+        tradeoffs=(
+            TradeoffNotice(
+                risk_level="LOW",
+                impacted_resource="Executor idle release time",
+                mitigation_note=(
+                    "Shuffle tracking retains executors with active shuffle "
+                    "blocks slightly longer to avoid costly stage recomputes."
+                ),
+            ),
+        ),
+        doc_anchors=("docs/configuration.md#dynamic-allocation",),
+        speedup_min=1.6,
+        speedup_max=3.5,
     ),
     "DR-12": RulePatchTemplate(
         rule_id="DR-12",
@@ -641,6 +818,49 @@ RULE_PATCH_TEMPLATES: dict[str, RulePatchTemplate] = {
         ),
         speedup_min=1.8,
         speedup_max=3.0,
+    ),
+    "DR-14": RulePatchTemplate(
+        rule_id="DR-14",
+        bottleneck_id=BottleneckFamily.BN_08,
+        configs=(
+            ConfigChange(
+                config_key="spark.driver.maxResultSize",
+                recommended_value="2g",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Set an explicit bounded driver maxResultSize cap to "
+                    "guard the driver against unbounded collect() transfers."
+                ),
+                doc_anchor="docs/configuration.md#application-properties",
+            ),
+            ConfigChange(
+                config_key="spark.serializer",
+                recommended_value="org.apache.spark.serializer.KryoSerializer",
+                scope=ConfigScope.STATIC,
+                rationale=(
+                    "Reduce task result serialization latency returned to "
+                    "the Spark driver."
+                ),
+                doc_anchor="docs/tuning.md#data-serialization",
+            ),
+        ),
+        code_rewrites=(
+            "Replace driver df.collect() / toPandas() calls with distributed "
+            "aggregations or direct Parquet writes.",
+        ),
+        tradeoffs=(
+            TradeoffNotice(
+                risk_level="LOW",
+                impacted_resource="Driver memory safety",
+                mitigation_note=(
+                    "Bounded maxResultSize fails fast instead of triggering "
+                    "full driver GC pauses or OOM crashes."
+                ),
+            ),
+        ),
+        doc_anchors=("docs/configuration.md#application-properties",),
+        speedup_min=1.4,
+        speedup_max=2.8,
     ),
 }
 

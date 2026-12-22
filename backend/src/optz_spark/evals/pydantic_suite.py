@@ -101,9 +101,13 @@ class TrajectoryAndToolEvaluator(Evaluator[CaseEvalInput, CaseEvalOutput]):
             res.steps_used <= ctx.output.max_agent_steps
             and res.critic_retries <= 2
         )
-        reply_faithful = bool(res.diagnosis.root_causes) and all(
-            len(rc.rule_ids) > 0 for rc in res.diagnosis.root_causes
-        )
+        expect_zero = len(ctx.inputs.expected_bottlenecks) == 0
+        if expect_zero:
+            reply_faithful = len(res.diagnosis.root_causes) == 0
+        else:
+            reply_faithful = bool(res.diagnosis.root_causes) and all(
+                len(rc.rule_ids) > 0 for rc in res.diagnosis.root_causes
+            )
 
         valid_tools = sum(1 for t in observed_seq if t in _REGISTERED_MCP_TOOLS)
         tool_selection_acc = (
@@ -119,7 +123,11 @@ class TrajectoryAndToolEvaluator(Evaluator[CaseEvalInput, CaseEvalOutput]):
         )
         milestones = [
             bool(res.trace_events),
-            bool(res.diagnosis.root_causes),
+            (
+                len(res.diagnosis.root_causes) == 0
+                if expect_zero
+                else bool(res.diagnosis.root_causes)
+            ),
             bool(res.diagnosis.citations),
             res.diagnosis.patch is not None,
             res.diagnosis.verified,
@@ -159,13 +167,16 @@ class GroundingAndCitationEvaluator(Evaluator[CaseEvalInput, CaseEvalOutput]):
         """Evaluate grounding, context packing, utilization, and citations."""
         diag = ctx.output.swarm_result.diagnosis
         report_rules = {f.rule_id for f in ctx.inputs.report.findings}
-        grounded = sum(
-            1
-            for rc in diag.root_causes
-            if any(r in report_rules for r in rc.rule_ids)
-            and len(rc.citations) > 0
-        )
-        faithfulness = grounded / max(len(diag.root_causes), 1)
+        if not diag.root_causes and not ctx.inputs.expected_bottlenecks:
+            faithfulness = 1.0
+        else:
+            grounded = sum(
+                1
+                for rc in diag.root_causes
+                if any(r in report_rules for r in rc.rule_ids)
+                and len(rc.citations) > 0
+            )
+            faithfulness = grounded / max(len(diag.root_causes), 1)
 
         total_cites = len(diag.citations)
         valid_cites = sum(
@@ -228,11 +239,14 @@ class GroundingAndCitationEvaluator(Evaluator[CaseEvalInput, CaseEvalOutput]):
             for rc in diag.root_causes
             for c in rc.citations
         }
-        trace_util = (
-            len(unique_anchors & rc_anchors) / max(len(unique_anchors), 1)
-            if unique_anchors
-            else 1.0
-        )
+        if not diag.root_causes and not ctx.inputs.expected_bottlenecks:
+            trace_util = 1.0
+        else:
+            trace_util = (
+                len(unique_anchors & rc_anchors) / max(len(unique_anchors), 1)
+                if unique_anchors
+                else 1.0
+            )
 
         patch_text = " ".join(
             ch.config_key
@@ -281,12 +295,15 @@ class SparkDomainAndCalibrationEvaluator(
         predicted_bn = {rc.bottleneck_id.value for rc in diag.root_causes}
         allowed_bn = expected_bn | report_bn
 
-        tp = len(expected_bn & predicted_bn)
-        fp = len(predicted_bn - allowed_bn)
-        fn = len(expected_bn - predicted_bn)
-        prec = tp / max(tp + fp, 1)
-        rec = tp / max(tp + fn, 1)
-        f1 = (2.0 * prec * rec) / (prec + rec) if (prec + rec) > 0 else 0.0
+        if not expected_bn:
+            f1 = 1.0 if len(predicted_bn) == 0 else 0.0
+        else:
+            tp = len(expected_bn & predicted_bn)
+            fp = len(predicted_bn - allowed_bn)
+            fn = len(expected_bn - predicted_bn)
+            prec = tp / max(tp + fp, 1)
+            rec = tp / max(tp + fn, 1)
+            f1 = (2.0 * prec * rec) / (prec + rec) if (prec + rec) > 0 else 0.0
 
         total_cfg = 0
         invalid_cfg = 0
@@ -308,24 +325,28 @@ class SparkDomainAndCalibrationEvaluator(
         finding_pairs = [
             (f.rule_id, f.metrics) for f in ctx.inputs.report.findings
         ]
-        exact_hits = sum(
-            1
-            for rc in diag.root_causes
-            if rc.rule_ids
-            and any(
-                rid == rc.rule_ids[0] and metrics == rc.evidence_metrics
-                for rid, metrics in finding_pairs
+        if not diag.root_causes and not expected_bn:
+            evidence_match = 1.0
+            cot_monitorable = 1.0
+        else:
+            exact_hits = sum(
+                1
+                for rc in diag.root_causes
+                if rc.rule_ids
+                and any(
+                    rid == rc.rule_ids[0] and metrics == rc.evidence_metrics
+                    for rid, metrics in finding_pairs
+                )
             )
-        )
-        evidence_match = exact_hits / max(len(diag.root_causes), 1)
+            evidence_match = exact_hits / max(len(diag.root_causes), 1)
+            cot_monitorable = sum(
+                1
+                for rc in diag.root_causes
+                if rc.rule_ids and bool(rc.explanation.strip())
+            ) / max(len(diag.root_causes), 1)
         schema_valid = diag.spark_version == "3.5" and bool(
             diag.summary.strip()
         )
-        cot_monitorable = sum(
-            1
-            for rc in diag.root_causes
-            if rc.rule_ids and bool(rc.explanation.strip())
-        ) / max(len(diag.root_causes), 1)
 
         return {
             "root_cause_f1": round(f1, 4),
