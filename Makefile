@@ -3,7 +3,7 @@
 	api worker local public stop eval eval-live benchmark benchmark-live \
 	mcp-telemetry mcp-ontology \
 	mcp-memory mcp-docs frontend-install frontend-dev frontend-lint \
-	frontend-typecheck frontend-build
+	frontend-typecheck frontend-test frontend-build
 
 UV ?= uv
 WORKERS ?= 1
@@ -106,6 +106,9 @@ frontend-lint:
 
 frontend-typecheck:
 	npm run typecheck --prefix frontend
+
+frontend-test:
+	npm test --prefix frontend
 
 frontend-build:
 	npm run build --prefix frontend
