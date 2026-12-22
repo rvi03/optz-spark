@@ -1,10 +1,9 @@
 """8-domain evaluation suite exports powered by Pydantic Evals."""
 
-from optz_spark.evals.evaluator import (
+from optz_spark.evals.domains.common import (
     EvalMode,
     GoldenCase,
     load_golden_dataset,
-    run_eight_layer_eval,
 )
 from optz_spark.evals.metrics_adapters import (
     GroundingMetricReport,
@@ -21,6 +20,7 @@ from optz_spark.evals.pydantic_suite import (
     TrajectoryAndToolEvaluator,
     run_pydantic_eval_dataset,
 )
+from optz_spark.evals.runner import run_eight_layer_eval
 from optz_spark.evals.stat_gates import (
     augrc_risk_coverage,
     binary_confusion_stats,
