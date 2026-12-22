@@ -1,0 +1,178 @@
+import { eq, gte, infoOnly, lte, type ComponentMetricSpec } from './types';
+
+/**
+ * Statistical ship-gate and judge-calibration metrics (D7-EVAL-SCIENCE)
+ * displayed on the Overview tab to govern release confidence across all components.
+ */
+export const STAT_SHIP_GATE_SPECS: readonly ComponentMetricSpec[] = [
+  {
+    key: 'cohens_kappa',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: "Cohen's Kappa",
+    description:
+      'Chance-corrected agreement between verifier and golden oracle.',
+    format: 'decimal',
+    target: '>= 0.75',
+    evaluate: gte(0.75),
+  },
+  {
+    key: 'gwets_ac1',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: "Gwet's AC1",
+    description:
+      'Prevalence-robust inter-rater reliability across golden cases.',
+    format: 'decimal',
+    target: '>= 0.80',
+    evaluate: gte(0.8),
+  },
+  {
+    key: 'youdens_j',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: "Youden's J",
+    description: 'Balanced judge sensitivity (TPR) + specificity (TNR) - 1.',
+    format: 'decimal',
+    target: '>= 0.75',
+    evaluate: gte(0.75),
+  },
+  {
+    key: 'position_swap_stability',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Position-Swap Stability',
+    description: 'Reversing finding order yields identical root-cause outputs.',
+    format: 'pct',
+    target: '= 100%',
+    evaluate: eq(1.0),
+  },
+  {
+    key: 'bootstrap_ci_low',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Bootstrap 95% CI Low',
+    description: 'Lower bound of paired bootstrap confidence interval on F1.',
+    format: 'decimal',
+    target: '>= 0.85',
+    evaluate: gte(0.85),
+  },
+  {
+    key: 'bootstrap_ci_high',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Bootstrap 95% CI High',
+    description: 'Upper bound of paired bootstrap confidence interval on F1.',
+    format: 'decimal',
+    target: 'CI95',
+    evaluate: infoOnly,
+  },
+  {
+    key: 'ppi_ci_low',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'PPI 95% CI Low',
+    description: 'Prediction-Powered Inference lower confidence bound.',
+    format: 'decimal',
+    target: '>= 0.85',
+    evaluate: gte(0.85),
+  },
+  {
+    key: 'ppi_ci_high',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'PPI 95% CI High',
+    description: 'Prediction-Powered Inference upper confidence bound.',
+    format: 'decimal',
+    target: 'CI95',
+    evaluate: infoOnly,
+  },
+  {
+    key: 'precision',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Judge Precision',
+    description:
+      'Binary precision of Critic verification vs golden pass labels.',
+    format: 'pct',
+    target: '>= 95%',
+    evaluate: gte(0.95),
+  },
+  {
+    key: 'recall',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Judge Recall',
+    description: 'Binary recall of Critic verification vs golden pass labels.',
+    format: 'pct',
+    target: '>= 95%',
+    evaluate: gte(0.95),
+  },
+  {
+    key: 'macro_f1',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Macro F1',
+    description:
+      'Balanced pass/fail classification F1 including negative controls.',
+    format: 'pct',
+    target: '>= 90%',
+    evaluate: gte(0.9),
+  },
+  {
+    key: 'mcc',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Matthews Corr. (MCC)',
+    description:
+      'Correlation coefficient across true/false positives and negatives.',
+    format: 'decimal',
+    target: '>= 0.80',
+    evaluate: gte(0.8),
+  },
+  {
+    key: 'judge_tpr',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Judge True Positive Rate',
+    description: 'Sensitivity on valid golden Spark 3.5 diagnoses.',
+    format: 'pct',
+    target: '>= 95%',
+    evaluate: gte(0.95),
+  },
+  {
+    key: 'judge_tnr',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Judge True Negative Rate',
+    description: 'Specificity rejecting paired negative-control bad drafts.',
+    format: 'pct',
+    target: '>= 95%',
+    evaluate: gte(0.95),
+  },
+  {
+    key: 'mae_error',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Confidence MAE',
+    description:
+      'Mean absolute error between calibrated confidence and outcome.',
+    format: 'decimal',
+    target: '<= 0.15',
+    evaluate: lte(0.15),
+  },
+  {
+    key: 'rogan_gladen_true_rate',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Rogan-Gladen True Rate',
+    description:
+      'Bias-adjusted true pass prevalence accounting for TPR and TNR.',
+    format: 'pct',
+    target: 'Diagnostic',
+    evaluate: infoOnly,
+  },
+  {
+    key: 'mcnemar_p_value',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Exact McNemar p-value',
+    description: 'Tests whether judge errors are asymmetric vs oracle labels.',
+    format: 'decimal',
+    target: '>= 0.05',
+    evaluate: gte(0.05),
+  },
+  {
+    key: 'mde_min_detectable_effect',
+    sourceLayerId: 'D7-EVAL-SCIENCE',
+    label: 'Min Detectable Effect',
+    description:
+      'Smallest regression statistically detectable at current golden sample size.',
+    format: 'decimal',
+    target: 'Power',
+    evaluate: infoOnly,
+  },
+];
